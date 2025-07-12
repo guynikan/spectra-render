@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "form-schema",
+  "type": "object",
+  "description": "Schema principal do formulário declarativo. Espera um objeto com chave 'type' e um conjunto de seções dentro de 'properties'.",
+  "properties": {
+    "type": { "const": "object", "description": "Tipo raiz do schema. Sempre será 'object'." },
+    "properties": {
+      "type": "object",
+      "description": "Conjunto de seções do formulário. Cada chave representa uma seção identificada por um nome único.",
+      "patternProperties": { "^.*$": { "$ref": "#/$defs/FormSectionContainer" } },
+      "additionalProperties": false
+    }
+  },
+  "required": ["type", "properties"],
+  "additionalProperties": false,
+  "$defs": {
+    "FormSectionContainer": {
+      "type": "object",
+      "description": "Container de uma seção do formulário. Agrupa campos ou grupos visuais.",
+      "properties": {
+        "type": {
+          "const": "object",
+          "description": "Sempre deve ser 'object'. Define que esta chave representa uma estrutura de objeto."
+        },
+        "x-component": {
+          "const": "FormSectionContainer",
+          "description": "Nome do componente visual que será renderizado para esta seção."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props adicionais passadas para o componente visual da seção."
+        },
+        "x-ui": {
+          "type": "object",
+          "description": "Configurações de layout e estilo visual da seção.",
+          "properties": {
+            "order": {
+              "type": "integer",
+              "description": "Ordem de exibição da seção dentro do formulário."
+            }
+          },
+          "required": ["order"],
+          "additionalProperties": false
+        },
+        "properties": {
+          "type": "object",
+          "description": "Elementos internos da seção: título e/ou grupos de campos.",
+          "patternProperties": {
+            "^.*$": {
+              "oneOf": [
+                { "$ref": "#/$defs/FormSectionTitle" },
+                { "$ref": "#/$defs/FormSectionGroupContainer" }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component", "properties"],
+      "additionalProperties": false
+    },
+    "FormSectionTitle": {
+      "type": "object",
+      "description": "Título exibido no topo de uma seção. Pode conter slots visuais adicionais.",
+      "properties": {
+        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
+        "x-component": {
+          "const": "FormSectionTitle",
+          "description": "Nome do componente visual do título."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props adicionais para estilização e configuração do título."
+        },
+        "x-content": {
+          "type": "string",
+          "description": "Texto que será exibido como título da seção."
+        },
+        "x-slots": {
+          "type": "object",
+          "description": "Slots visuais opcionais que acompanham o título (ex: tooltip ou ícones).",
+          "patternProperties": {
+            "^(endAdornment|startAdornment)$": {
+              "type": "object",
+              "description": "Slot individual (ex: ícone, botão, tooltip).",
+              "properties": {
+                "x-component": {
+                  "enum": ["Tooltip"],
+                  "description": "Nome do componente visual do slot. Deve ser um dos componentes addon registrados no component-registry."
+                },
+                "x-component-props": {
+                  "type": "object",
+                  "description": "Props para customização do slot."
+                }
+              },
+              "required": ["x-component"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component", "x-content"],
+      "additionalProperties": false
+    },
+    "FormSectionGroupContainer": {
+      "type": "object",
+      "description": "Agrupador de blocos de campos. Pode conter múltiplos 'FormSectionGroup'.",
+      "properties": {
+        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
+        "x-component": {
+          "const": "FormSectionGroupContainer",
+          "description": "Nome do componente que agrupa os grupos de campos."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props de configuração visual para o agrupador."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Cada chave representa um grupo de campos.",
+          "patternProperties": { "^.*$": { "$ref": "#/$defs/FormSectionGroup" } },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component", "properties"],
+      "additionalProperties": false
+    },
+    "FormSectionGroup": {
+      "type": "object",
+      "description": "Grupo visual de campos dentro de uma seção.",
+      "properties": {
+        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
+        "x-component": {
+          "const": "FormSectionGroup",
+          "description": "Componente visual que organiza os campos em linhas."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props para configuração de layout do grupo (ex: colunas)."
+        },
+        "properties": {
+          "type": "object",
+          "description": "Conjunto de campos do grupo.",
+          "patternProperties": { "^.*$": { "$ref": "#/$defs/FormField" } },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component", "properties"],
+      "additionalProperties": false
+    },
+    "FormField": {
+      "type": "object",
+      "description": "Campo de entrada do formulário (input, select, etc).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Tipo de dado representado (ex: 'string', 'number', etc)."
+        },
+        "x-component": {
+          "enum": [
+            "InputText",
+            "InputSelect",
+            "InputCheckbox",
+            "DatePicker",
+            "InputCpf",
+            "InputPhone",
+            "InputAutocomplete"
+          ],
+          "description": "Componente visual usado para este campo. Deve ser um dos componentes de campo registrados no component-registry."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props específicas do componente, como label, placeholder, mask, options, etc."
+        },
+        "x-ui": {
+          "type": "object",
+          "description": "Configurações de layout e estilo visual do campo.",
+          "properties": {
+            "grid": {
+              "type": "object",
+              "description": "Tamanho do campo por breakpoint (estilo Material UI).",
+              "properties": {
+                "md": { "type": "integer", "description": "Tamanho do campo em telas médias." },
+                "xs": { "type": "integer", "description": "Tamanho do campo em telas pequenas." }
+              },
+              "required": ["md", "xs"],
+              "additionalProperties": false
+            },
+            "order": {
+              "type": "integer",
+              "description": "Ordem de exibição do campo dentro do grupo."
+            }
+          },
+          "required": ["grid"],
+          "additionalProperties": false
+        },
+        "x-reactions": {
+          "type": "object",
+          "description": "Mapa de reações reativas. Cada chave representa uma prop do componente (ex: visible, disabled, options) cujo valor pode ser booleano ou uma expressão dinâmica (string com '{{ }}').",
+          "additionalProperties": { "type": ["boolean", "string"] }
+        },
+        "x-rules": {
+          "type": "object",
+          "description": "Regras de validação do campo, incluindo expressões condicionais. Afetam diretamente o estado de erro do campo.",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component", "x-ui"],
+      "additionalProperties": false
+    }
+  }
+} 
