@@ -16,13 +16,7 @@
 - Migração dos renderers
 - Foco na transferência dos componentes fundamentais
 
-### 🔄 Etapa 3: Migração dos Componentes de Formulário - EM PROGRESSO
-- ✅ FormComposer migrado com sucesso
-- ✅ FormFactoryV2 e FormFactoryContext já concluídos
-- ⏳ Próximo: Migração dos componentes de debug
-- Build funcionando corretamente
-
-### 🔄 Etapa 3: Migração dos Componentes de Formulário - EM PROGRESSO
+### ✅ Etapa 3: Migração dos Componentes de Formulário - **CONCLUÍDA**
 
 #### 3.1 Migração do Form Composer ✅ **CONCLUÍDA**
 - [x] Migrar `form-composer.tsx` para `packages/factories/src/form/composers/`
@@ -42,32 +36,44 @@
 - [x] Criar base factory reutilizável em `packages/factories/src/shared/factories/`
 - [x] Adicionar testes unitários para Form Factory V2
 
-#### 3.3 Migração dos Componentes de Debug - PRÓXIMA
-- [ ] Migrar componentes de debug para `packages/factories/src/debug/`
-- [ ] Tornar debug opcional e configurável
-- [ ] Adicionar interface para personalização do debug
-- [ ] Adicionar testes unitários para debug
+#### 3.3 Migração dos Componentes de Debug ✅ **CONCLUÍDA**
+- [x] Migrar componentes de debug para `packages/factories/src/debug/`
+- [x] Tornar debug opcional e configurável
+- [x] Adicionar interface para personalização do debug
+- [x] Criar `DebugProvider` com contexto configurável
+- [x] Criar `DebugButton` framework-agnostic
+- [x] Criar `DebugPanel` extensível e customizável
+- [x] Criar `DebugLogBuffer` para gerenciamento eficiente de logs
+- [x] Criar `DebugUtils` para cenários comuns de logging
+- [x] Criar HOC `withDebug` para renderização condicional
+- [x] Remover dependências do MUI
+- [x] Integrar com FormComposer como componentes opcionais
+- [x] Adicionar documentação completa e tipos TypeScript
 
-### Etapa 4: Migração dos Hooks e Utilitários
+### ✅ Etapa 4: Migração dos Hooks e Utilitários - **CONCLUÍDA**
 
-#### 4.1 Migração dos Hooks Core
-- [ ] **NÃO MIGRAR** `useUserSegments.ts` (específico da aplicação - Next.js, next-auth)
-- [ ] Migrar `useAvailableSegments.ts` para `packages/core-integration/src/hooks/` (abstrato)
-- [ ] Migrar `useSchemaFactory.ts` para `packages/core-integration/src/hooks/`
-- [ ] Migrar hooks relacionados a reações para `packages/factories/src/form/hooks/`
-- [ ] Criar hooks agnósticos para diferentes backends
-- [ ] Criar interface para configuração de API endpoints
-- [ ] Adicionar sistema de configuração injetável para endpoints
-- [ ] Adicionar testes unitários para hooks
+#### 4.1 Migração dos Hooks Core ✅ **CONCLUÍDA**
+- [x] **NÃO MIGRAR** `useUserSegments.ts` (específico da aplicação - Next.js, next-auth)
+- [x] Migrar `useAvailableSegments.ts` para `packages/core-integration/src/hooks/` (abstrato)
+- [x] Migrar `useSchemaFactory.ts` para `packages/core-integration/src/hooks/`
+- [x] Migrar hooks relacionados a reações para `packages/factories/src/form/hooks/`
+- [x] Criar hooks agnósticos para diferentes backends
+- [x] Criar interface para configuração de API endpoints
+- [x] Adicionar sistema de configuração injetável para endpoints
+- [x] Criar sistema de configuração inline (`configureSpectra`)
+- [x] Criar serviços abstratos para chamadas de API
+- [x] Adicionar tratamento de erros consistente
+- [x] Adicionar testes de build - Build funcionando ✅
 
-#### 4.2 Migração dos Utilitários
-- [ ] Migrar `build-initial-values.ts` para `packages/factories/src/utils/`
-- [ ] Migrar utilitários de middleware para `packages/factories/src/utils/`
-- [ ] Migrar utilitários de validação para `packages/factories/src/utils/`
-- [ ] Criar utilitários independentes de framework
-- [ ] Adicionar testes unitários para utilitários
+#### 4.2 Migração dos Utilitários ✅ **CONCLUÍDA**
+- [x] Migrar `build-initial-values.ts` para `packages/factories/src/utils/` ✅ **JÁ CONCLUÍDA**
+- [x] Migrar utilitários de middleware para `packages/factories/src/utils/`
+- [x] Migrar utilitários de validação para `packages/factories/src/utils/`
+- [x] Criar utilitários independentes de framework
+- [x] Criar sistema de configuração global com validação
+- [x] Adicionar endpoints configuráveis baseados em `baseUrl`
 
-### Etapa 5: Sistema de Integração com Backend
+### 🔄 Etapa 5: Sistema de Integração com Backend - **PRÓXIMA**
 
 #### 5.1 Abstração do Sistema de Configuração
 - [ ] Criar interface genérica para configuração

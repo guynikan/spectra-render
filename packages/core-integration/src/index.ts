@@ -1,12 +1,52 @@
-// Configuration
-export * from './config';
-export * from './types';
+/**
+ * @spectra-render/core-integration
+ * 
+ * Package para integração com diferentes backends e sistemas de configuração
+ * Fornece hooks e serviços abstratos para buscar schemas e configurações
+ */
+
+// Configuração
+export { 
+  configureSpectra, 
+  getSpectraConfig, 
+  resetSpectraConfig,
+  getApiEndpoints 
+} from './config';
+
+// Tipos
+export type {
+  SpectraConfig,
+  SegmentValue,
+  SegmentsAvailableResponse,
+  UserSegmentValues,
+  SegmentGUIDs,
+  FactoryType,
+  SchemaConfig,
+  SchemaByContextParams,
+  ConfigurationData,
+  SchemaByContextResponse,
+  UseAvailableSegmentsReturn,
+  UseSchemaByContextReturn,
+  UseSchemaFactoryReturn,
+} from './types';
 
 // Hooks
-export * from './hooks';
+export {
+  useAvailableSegments,
+  useSchemaByContext,
+  useSchemaFactory,
+  useSchemaFactoryForm,
+  useSchemaFactoryMenu,
+  useSchemaFactoryFeatureFlags,
+} from './hooks';
 
-// Services
-export * from './services';
+// Serviços
+export {
+  fetchSegmentsAvailable,
+  fetchSchemaByContext,
+  ApiError,
+  apiCall,
+} from './services';
 
 // Temporary placeholder
 export const CoreIntegration = {
