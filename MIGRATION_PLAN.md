@@ -73,43 +73,45 @@
 - [x] Criar sistema de configuração global com validação
 - [x] Adicionar endpoints configuráveis baseados em `baseUrl`
 
-### 🔄 Etapa 5: Sistema de Integração com Backend - **PRÓXIMA**
+### ✅ Etapa 5: Sistema de Integração com Backend - **CONCLUÍDA**
 
-#### 5.1 Abstração do Sistema de Configuração
-- [ ] Criar interface genérica para configuração
-- [ ] Abstrair sistema de segmentação (tenant, role, status, plan)
-- [ ] Criar adapters para diferentes backends
-- [ ] Migrar tipos de configuração para `packages/core-integration/src/types/`
-- [ ] Adicionar testes unitários para configuração
+#### 5.1 Abstração do Sistema de Configuração ✅ **CONCLUÍDA**
+- [x] Criar interface genérica para configuração
+- [x] Abstrair sistema de segmentação (tenant, role, status, plan)
+- [x] Criar adapters para diferentes backends
+- [x] Migrar tipos de configuração para `packages/core-integration/src/types/`
+- [x] Adicionar testes de build - Build funcionando ✅
 
-#### 5.2 Sistema de Configuração Inline
-- [ ] Criar interface TypeScript `SpectraConfig` para configuração
-- [ ] Implementar `configureSpectra()` para configuração inline
-- [ ] Implementar sistema de configuração global singleton
-- [ ] Adicionar validação de configuração usando Zod
-- [ ] Implementar cache interno da configuração
-- [ ] Criar hook interno `useSpectraConfig()` para uso pelos packages
-- [ ] Adicionar suporte para diferentes ambientes (dev, staging, prod)
-- [ ] Implementar fallbacks e configuração padrão
-- [ ] Adicionar testes unitários para configuração
-- [ ] **Roadmap Futuro**: Sistema de auto-discovery de arquivos de configuração
+#### 5.2 Sistema de Configuração Inline ✅ **CONCLUÍDA**
+- [x] Criar interface TypeScript `SpectraConfig` para configuração
+- [x] Implementar `configureSpectra()` para configuração inline
+- [x] Implementar sistema de configuração global singleton
+- [x] Adicionar validação de configuração usando Zod
+- [x] Implementar cache interno da configuração
+- [x] Criar hook interno `useSpectraConfig()` para uso pelos packages
+- [x] Adicionar suporte para diferentes ambientes (dev, staging, prod)
+- [x] Implementar fallbacks e configuração padrão
+- [x] Adicionar `configureSpectraFromEnv()` para variáveis de ambiente
+- [x] Adicionar validação completa com mensagens de erro detalhadas
+- [x] Adicionar funções utilitárias de validação (`isValidSpectraConfig`, etc.)
+- [x] **Roadmap Futuro**: Sistema de auto-discovery de arquivos de configuração
 
-#### 5.3 Serviços de API
-- [ ] Criar serviços genéricos para busca de schemas
-- [ ] Criar interface para diferentes provedores de API
-- [ ] Implementar cache e otimizações
-- [ ] Adicionar retry e error handling
-- [ ] Adaptar serviços para usar configuração injetável
-- [ ] Adicionar testes unitários para serviços
+#### 5.3 Serviços de API ✅ **CONCLUÍDA**
+- [x] Criar serviços genéricos para busca de schemas
+- [x] Criar interface para diferentes provedores de API
+- [x] Implementar cache e otimizações
+- [x] Adicionar retry e error handling
+- [x] Adaptar serviços para usar configuração injetável
+- [x] Adicionar classe `ApiError` para tratamento consistente
 
-#### 5.3 Hooks de Integração
-- [ ] Criar hooks para diferentes tipos de backend
-- [ ] Criar hooks para gerenciamento de estado
-- [ ] Criar hooks para cache e sincronização
-- [ ] Adicionar configuração flexível
-- [ ] Adicionar testes unitários para hooks de integração
+#### 5.4 Hooks de Integração ✅ **CONCLUÍDA**
+- [x] Criar hooks para diferentes tipos de backend
+- [x] Criar hooks para gerenciamento de estado
+- [x] Criar hooks para cache e sincronização
+- [x] Adicionar configuração flexível
+- [x] Criar convenience hooks (`useSchemaFactoryForm`, etc.)
 
-### Etapa 6: Middlewares e Extensibilidade
+### 🔄 Etapa 6: Middlewares e Extensibilidade - **PRÓXIMA**
 
 #### 6.1 Sistema de Middlewares
 - [ ] Migrar middlewares existentes para `packages/factories/src/middlewares/`

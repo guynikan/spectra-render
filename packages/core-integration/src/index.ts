@@ -8,10 +8,19 @@
 // Configuração
 export { 
   configureSpectra, 
+  configureSpectraFromEnv,
   getSpectraConfig, 
   resetSpectraConfig,
   getApiEndpoints 
 } from './config';
+
+// Validação
+export {
+  validateSpectraConfig,
+  validatePartialSpectraConfig,
+  isValidSpectraConfig,
+  createConfigFromEnv,
+} from './config/validation';
 
 // Tipos
 export type {

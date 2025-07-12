@@ -1,4 +1,5 @@
 import { SpectraConfig } from '../types';
+import { validateSpectraConfig, createConfigFromEnv } from './validation';
 
 /**
  * Configuração global do Spectra
@@ -19,7 +20,7 @@ const defaultConfig: Partial<SpectraConfig> = {
 };
 
 /**
- * Configura o Spectra globalmente
+ * Configura o Spectra globalmente com validação robusta
  * 
  * @example
  * ```typescript
@@ -36,30 +37,69 @@ const defaultConfig: Partial<SpectraConfig> = {
  *   debug: false,
  * });
  * ```
+ * 
+ * @example Configuração a partir de variáveis de ambiente
+ * ```typescript
+ * configureSpectraFromEnv(process.env, {
+ *   baseUrl: 'https://api.fallback.com', // fallback obrigatório
+ * });
+ * ```
  */
 export function configureSpectra(config: SpectraConfig): void {
-  // Validação básica
-  if (!config.baseUrl) {
-    throw new Error('configureSpectra: baseUrl é obrigatório');
-  }
-
-  if (!config.baseUrl.startsWith('http')) {
-    throw new Error('configureSpectra: baseUrl deve ser uma URL válida (http/https)');
-  }
-
+  // Validação completa usando Zod
+  const validatedConfig = validateSpectraConfig(config);
+  
   // Merge com configuração padrão
   globalConfig = {
     ...defaultConfig,
-    ...config,
+    ...validatedConfig,
     cache: {
       ...defaultConfig.cache,
-      ...config.cache,
+      ...validatedConfig.cache,
     },
   };
 
   if (globalConfig.debug) {
     console.log('Spectra configurado:', globalConfig);
   }
+}
+
+/**
+ * Configura o Spectra a partir de variáveis de ambiente
+ * 
+ * @param env - Objeto com variáveis de ambiente (ex: process.env)
+ * @param fallbacks - Configuração de fallback obrigatória (pelo menos baseUrl)
+ * 
+ * @example
+ * ```typescript
+ * // Variáveis de ambiente:
+ * // SPECTRA_BASE_URL=https://api.prod.com
+ * // SPECTRA_DEFAULT_TENANT=vanilla
+ * // SPECTRA_ENVIRONMENT=production
+ * // SPECTRA_DEBUG=false
+ * 
+ * configureSpectraFromEnv(process.env, {
+ *   baseUrl: 'https://api.fallback.com', // usado se SPECTRA_BASE_URL não estiver definido
+ * });
+ * ```
+ */
+export function configureSpectraFromEnv(
+  env: Record<string, string | undefined>, 
+  fallbacks: SpectraConfig
+): void {
+  const envConfig = createConfigFromEnv(env);
+  
+  // Merge: env configs têm prioridade sobre fallbacks
+  const finalConfig: SpectraConfig = {
+    ...fallbacks,
+    ...envConfig,
+    cache: {
+      ...fallbacks.cache,
+      ...envConfig.cache,
+    },
+  };
+  
+  configureSpectra(finalConfig);
 }
 
 /**
