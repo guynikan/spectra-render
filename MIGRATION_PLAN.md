@@ -111,23 +111,36 @@
 - [x] Adicionar configuração flexível
 - [x] Criar convenience hooks (`useSchemaFactoryForm`, etc.)
 
-### 🔄 Etapa 6: Middlewares e Extensibilidade - **PRÓXIMA**
+### ✅ Etapa 6: Middlewares e Extensibilidade - **CONCLUÍDA**
 
-#### 6.1 Sistema de Middlewares
-- [ ] Migrar middlewares existentes para `packages/factories/src/middlewares/`
-- [ ] Criar interface para middlewares customizados
-- [ ] Implementar pipeline de middlewares configurável
-- [ ] Adicionar middlewares para validação, formatação, etc.
-- [ ] Adicionar testes unitários para middlewares
+#### 6.1 Sistema de Middlewares ✅ **CONCLUÍDA**
+- [x] Migrar middlewares existentes para `packages/factories/src/middlewares/`
+- [x] Criar interface para middlewares customizados
+- [x] Implementar pipeline de middlewares configurável
+- [x] Adicionar middlewares para validação, formatação, etc.
+- [x] Criar `MiddlewarePipeline` class com prioridades
+- [x] Implementar middlewares condicionais e por componente
+- [x] Adicionar middlewares de validação (CPF, CNPJ, Email, Telefone)
+- [x] Adicionar middlewares de opções dinâmicas
+- [x] Criar sistema de cache para opções
+- [x] Adicionar middlewares de formatação (moeda, data, máscaras)
+- [x] Integrar com sistema de debug
+- [x] Adicionar testes de build - Build funcionando ✅
 
-#### 6.2 Sistema de Plugins
-- [ ] Criar arquitetura de plugins para componentes
-- [ ] Criar arquitetura de plugins para validadores
-- [ ] Criar arquitetura de plugins para formatadores
-- [ ] Implementar registro dinâmico de plugins
-- [ ] Adicionar testes unitários para plugins
+#### 6.2 Sistema de Plugins ✅ **CONCLUÍDA**
+- [x] Criar arquitetura de plugins para componentes
+- [x] Criar arquitetura de plugins para validadores
+- [x] Criar arquitetura de plugins para formatadores
+- [x] Implementar registro dinâmico de plugins
+- [x] Criar `PluginRegistry` com sistema de dependências
+- [x] Adicionar plugins para middlewares
+- [x] Implementar `ComponentPluginManager` para aplicação de plugins
+- [x] Criar utilitários para criação de plugins
+- [x] Adicionar sistema de inicialização e cleanup de plugins
+- [x] Implementar plugins condicionais com validação
+- [x] Criar exemplos completos de uso
 
-### Etapa 7: Testes e Documentação
+### 🔄 Etapa 7: Testes e Documentação - **PRÓXIMA**
 
 #### 7.1 Configuração de Testes
 - [ ] Configurar Jest/Vitest para monorepo

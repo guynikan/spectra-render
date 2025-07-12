@@ -1,11 +1,16 @@
-// Shared utilities
+// Configuration
 export * from './config';
-export * from './hooks';
+
+// Schemas
 export * from './schemas';
+
+// Utils
 export * from './utils';
 
-// Temporary placeholder
-export const SharedUtils = {
-  version: '2.0.0',
-  status: 'migrating',
-}; 
+// Middlewares
+export * from './middlewares';
+export * from './middlewares/validation-middlewares';
+export * from './middlewares/options-middlewares';
+
+// Plugins
+export * from './plugins'; 
