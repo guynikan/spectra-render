@@ -10,6 +10,8 @@ import {
 import type { FormSchema } from '../schemas/form-schema.types';
 import { buildInitialValuesFromSchema } from '../../shared/utils/build-initial-values';
 import { FormFactoryProvider } from '../contexts/form-factory-context';
+import { DebugProvider, DebugButton, DebugPanel } from '../../debug';
+import type { DebugConfig } from '../../debug';
 
 /**
  * Props for the FormComposer component.
@@ -31,6 +33,12 @@ export interface FormComposerProps<TFormValues extends FieldValues = any> {
   externalContext?: Record<string, any>;
   /** Debug mode flag */
   debug?: boolean;
+  /** Debug configuration */
+  debugConfig?: DebugConfig;
+  /** Show debug button */
+  showDebugButton?: boolean;
+  /** Show debug panel */
+  showDebugPanel?: boolean;
   /** Error handler for form rendering errors */
   onError?: (error: Error, componentKey: string) => void;
   /** Child render function that receives form context */
@@ -75,6 +83,9 @@ export function FormComposer<TFormValues extends FieldValues = any>({
   components,
   externalContext,
   debug = false,
+  debugConfig,
+  showDebugButton = true,
+  showDebugPanel = true,
   onError,
   children,
 }: FormComposerProps<TFormValues>) {
@@ -105,21 +116,33 @@ export function FormComposer<TFormValues extends FieldValues = any>({
 
   const handleSubmit = formContext.handleSubmit(onSubmit);
 
+  // Configure debug with form composer settings
+  const mergedDebugConfig: DebugConfig = {
+    enabled: debug,
+    ...debugConfig,
+  };
+
   return (
-    <FormFactoryProvider
-      schema={schema}
-      components={components}
-      externalContext={externalContext}
-      debug={debug}
-      onError={onError}
-    >
-      <FormProvider {...formContext}>
-        {children({ formContext, handleSubmit: formContext.handleSubmit })}
-      </FormProvider>
-    </FormFactoryProvider>
+    <DebugProvider config={mergedDebugConfig}>
+      <FormFactoryProvider
+        schema={schema}
+        components={components}
+        externalContext={externalContext}
+        debug={debug}
+        onError={onError}
+      >
+        <FormProvider {...formContext}>
+          {children({ formContext, handleSubmit: formContext.handleSubmit })}
+          {/* Optional debug components */}
+          {debug && showDebugButton && <DebugButton />}
+          {debug && showDebugPanel && <DebugPanel />}
+        </FormProvider>
+      </FormFactoryProvider>
+    </DebugProvider>
   );
 }
 
 // Export types for convenience
 export type { FormSchema } from '../schemas/form-schema.types';
-export type { UseFormReturn, FieldValues, SubmitHandler } from 'react-hook-form'; 
+export type { UseFormReturn, FieldValues, SubmitHandler } from 'react-hook-form';
+export type { DebugConfig } from '../../debug'; 
