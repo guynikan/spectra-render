@@ -1,5 +1,6 @@
-// Form composers will be migrated here
-export const FormComposers = {
-  version: '2.0.0',
-  status: 'migrating',
-}; 
+// Form composers
+export { FormComposer } from './form-composer';
+export type { FormComposerProps } from './form-composer';
+
+// Re-export commonly used types
+export type { FormSchema, UseFormReturn, FieldValues, SubmitHandler } from './form-composer'; 
