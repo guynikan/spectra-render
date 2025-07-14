@@ -5,12 +5,18 @@ export * from './factories';
 export * from './registry';
 export * from './renderers';
 
-// Form schemas and types
-export * from './schemas';
-
 // Form hooks and contexts
 export * from './hooks';
 export * from './contexts';
+
+// Middlewares system
+export * from './middlewares';
+
+// Reactions system
+export * from './reactions';
+
+// Types
+export * from './types';
 
 // Temporary placeholder to prevent module errors
 export const FormFactory = {

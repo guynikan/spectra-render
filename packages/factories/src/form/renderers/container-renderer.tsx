@@ -1,12 +1,15 @@
-import React from 'react';
-import type { RendererProps } from '../registry/component-registry';
+'use client';
+
 import { ComponentRenderer } from './component-renderer';
 
-/**
- * Container renderer for layout components that contain other components.
- * This renderer handles components like FormSectionContainer, FormSectionGroup, etc.
- */
-export const ContainerRenderer: React.FC<RendererProps> = ({
+interface ContainerRendererProps {
+  componentKey: string;
+  schema: any;
+  ComponentToRender: React.ComponentType<any>;
+  mergedProps: any;
+}
+
+export const ContainerRenderer: React.FC<ContainerRendererProps> = ({
   componentKey,
   schema,
   ComponentToRender,
@@ -14,30 +17,20 @@ export const ContainerRenderer: React.FC<RendererProps> = ({
 }) => {
   const { properties } = schema;
 
-  // If no properties, render just the container component
-  if (!properties || typeof properties !== 'object') {
-    return <ComponentToRender key={componentKey} {...mergedProps} />;
+  if (!properties) {
+    return null;
   }
-
-  // Sort properties by order if specified in x-ui
-  const sortedEntries = Object.entries(properties).sort(([, aSchema], [, bSchema]) => {
-    const aOrder = (aSchema as any)?.['x-ui']?.order ?? 0;
-    const bOrder = (bSchema as any)?.['x-ui']?.order ?? 0;
-    return aOrder - bOrder;
-  });
 
   return (
     <ComponentToRender key={componentKey} {...mergedProps}>
-      {sortedEntries.map(([childKey, childSchema]) => (
+      {Object.entries(properties).map(([childKey, childSchema]) => (
         <ComponentRenderer
           key={childKey}
           componentKey={childKey}
-          schema={childSchema as any}
+          schema={childSchema}
           parentProps={mergedProps}
-          formContext={mergedProps.formContext}
-          externalContext={mergedProps.externalContext}
         />
       ))}
     </ComponentToRender>
   );
-}; 
+};

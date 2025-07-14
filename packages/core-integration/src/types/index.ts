@@ -1,62 +1,77 @@
 /**
- * Tipos centrais para o sistema de segmentação e configuração
+ * Central types for segmentation and configuration system
  */
 
-// Tipos de segmentação
+// Segmentation types
 export interface SegmentValue {
   id: string;
+  name: string;
+  slug: string;
   value: string;
-  description: string;
-  isActive: boolean;
-  segmentType: {
+  description?: string;
+  isActive?: boolean;
+  segmentType?: {
     id: string;
     name: string;
-    description: string;
+    description?: string;
   };
+  [key: string]: any;
 }
 
+/**
+ * Response from segments API - flexible for any segment types
+ */
 export interface SegmentsAvailableResponse {
-  tenant?: SegmentValue[];
-  role?: SegmentValue[];
-  status?: SegmentValue[];
-  plan?: SegmentValue[];
-  locale?: SegmentValue[];
-  [key: string]: SegmentValue[] | undefined;
+  segments: SegmentValue[];
+  /** Optional grouping by segment type */
+  groupedByType?: Record<string, SegmentValue[]>;
 }
 
+/**
+ * Generic user segment values - flexible for any application
+ * Example: { tenant: 'company-a', role: 'admin', plan: 'premium' }
+ */
 export interface UserSegmentValues {
-  tenant?: string;
-  role?: string;
-  status?: string;
-  plan?: string;
-  locale?: string;
-  [key: string]: string | undefined;
+  [segmentType: string]: string | undefined;
 }
 
+/**
+ * Array of segment GUIDs
+ */
 export type SegmentGUIDs = string[];
 
-// Tipos de configuração
+/**
+ * Result from useSegmentGUIDs hook
+ */
+export interface UseSegmentGUIDsResult {
+  segmentGUIDs: SegmentGUIDs | null;
+  loading: boolean;
+  error: Error | null;
+  refetch: () => void;
+}
+
+// Configuration types
 export interface SpectraConfig {
-  /** Base URL da API (ex: https://api.exemplo.com) */
+  /** Base URL of the API (ex: https://api.exemplo.com) */
   baseUrl: string;
-  /** Tenant padrão para usar quando não especificado */
+  /** Default tenant to use when not specified */
   defaultTenant?: string;
-  /** Ambiente da aplicação */
+  /** Application environment */
   environment?: 'development' | 'staging' | 'production';
-  /** Configurações de cache */
+  /** Cache settings */
   cache?: {
-    /** Tempo de cache em millisegundos (default: 5min) */
+    /** Cache time in milliseconds (default: 5min) */
     staleTime?: number;
-    /** Número de tentativas em caso de erro (default: 2) */
+    /** Number of retries in case of error (default: 2) */
     retry?: number;
-    /** Delay entre tentativas em millisegundos (default: 1000) */
+    /** Delay between retries in milliseconds (default: 1000) */
     retryDelay?: number;
   };
   /** Habilitar debug mode */
   debug?: boolean;
 }
 
-// Tipos para factory
+// Types for factory
 export type FactoryType = 'form' | 'menu' | 'dashboard' | 'feature_flags';
 
 export interface SchemaConfig {
@@ -89,7 +104,7 @@ export interface SchemaByContextResponse {
   };
 }
 
-// Tipos para hooks
+// Types for hooks
 export interface UseAvailableSegmentsReturn {
   segmentGUIDs: SegmentGUIDs | null;
   loading: boolean;

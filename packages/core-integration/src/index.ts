@@ -1,64 +1,31 @@
 /**
  * @spectra-render/core-integration
  * 
- * Package para integração com diferentes backends e sistemas de configuração
- * Fornece hooks e serviços abstratos para buscar schemas e configurações
+ * Integration system for configuration of backends and state management
+ * for Spectra Render factories.
  */
 
-// Configuração
-export { 
-  configureSpectra, 
-  configureSpectraFromEnv,
-  getSpectraConfig, 
-  resetSpectraConfig,
-  getApiEndpoints 
-} from './config';
+// Configuration system
+export * from './config';
 
-// Validação
+// Service integrations 
+export * from './services';
+
+// React hooks
+export * from './hooks';
+
+// Types
+export * from './types';
+
+// Validation
 export {
-  validateSpectraConfig,
-  validatePartialSpectraConfig,
   isValidSpectraConfig,
+  validateSpectraConfig, 
   createConfigFromEnv,
 } from './config/validation';
-
-// Tipos
-export type {
-  SpectraConfig,
-  SegmentValue,
-  SegmentsAvailableResponse,
-  UserSegmentValues,
-  SegmentGUIDs,
-  FactoryType,
-  SchemaConfig,
-  SchemaByContextParams,
-  ConfigurationData,
-  SchemaByContextResponse,
-  UseAvailableSegmentsReturn,
-  UseSchemaByContextReturn,
-  UseSchemaFactoryReturn,
-} from './types';
-
-// Hooks
-export {
-  useAvailableSegments,
-  useSchemaByContext,
-  useSchemaFactory,
-  useSchemaFactoryForm,
-  useSchemaFactoryMenu,
-  useSchemaFactoryFeatureFlags,
-} from './hooks';
-
-// Serviços
-export {
-  fetchSegmentsAvailable,
-  fetchSchemaByContext,
-  ApiError,
-  apiCall,
-} from './services';
 
 // Temporary placeholder
 export const CoreIntegration = {
   version: '2.0.0',
-  status: 'migrating',
+  status: 'migrated',
 }; 

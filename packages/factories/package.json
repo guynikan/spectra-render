@@ -41,9 +41,19 @@
     "react-hook-form": ">=7.0.0"
   },
   "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "^5.15.15",
+    "@mui/material": "^5.15.15",
+    "dayjs": "1.11.13",
+    "imask": "7.6.1",
+    "jexl": "2.3.0",
+    "react-hook-form-mui": "7.6.2",
+    "react-json-tree": "0.20.0",
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@types/jexl": "2.3.4",
     "@types/react": "^18.2.47",
     "@types/react-dom": "^18.2.18",
     "eslint": "^8.56.0",
@@ -54,4 +64,4 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   }
-} 
+}

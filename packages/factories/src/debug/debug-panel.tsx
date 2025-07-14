@@ -1,306 +1,213 @@
-import React, { useState, useMemo } from 'react';
-import { useDebug, withDebug, DebugLog } from './debug-context';
+'use client';
 
-/**
- * Debug panel tab types
- */
-export type DebugPanelTab = 'timeline' | 'middleware' | 'reactions' | 'components' | 'custom';
+import { useState } from 'react';
+import {
+  Box,
+  IconButton,
+  Paper,
+  Tab,
+  Tabs,
+  Typography,
+  List,
+  ListItem,
+  ListItemText,
+} from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import { useDebug } from './debug-context';
+import { JSONTree } from 'react-json-tree';
 
-/**
- * Props for custom tab renderer
- */
-export interface CustomTabRendererProps {
-  logs: DebugLog[];
-  activeTab: DebugPanelTab;
-  onTabChange: (tab: DebugPanelTab) => void;
-}
+type TabType = 'timeline' | 'components' | 'expressions' | 'middleware' | 'reactions';
 
-/**
- * Props for the DebugPanel component
- */
-export interface DebugPanelProps {
-  /** Custom CSS classes */
-  className?: string;
-  /** Custom styles */
-  style?: React.CSSProperties;
-  /** Position of the panel */
-  position?: 'fixed' | 'relative' | 'absolute';
-  /** Panel positioning styles */
-  positioning?: React.CSSProperties;
-  /** Available tabs */
-  tabs?: DebugPanelTab[];
-  /** Custom tab renderer */
-  CustomTabRenderer?: React.ComponentType<CustomTabRendererProps>;
-  /** Custom log item renderer */
-  CustomLogRenderer?: React.ComponentType<{ log: DebugLog; index: number }>;
-  /** Panel width */
-  width?: number | string;
-  /** Panel height */
-  height?: number | string;
-  /** Initially minimized */
-  initialMinimized?: boolean;
-  /** Enable JSON pretty printing */
-  enableJsonPrettify?: boolean;
-}
-
-/**
- * Default panel styles
- */
-const defaultPanelStyles: React.CSSProperties = {
-  position: 'fixed',
-  bottom: '80px',
-  right: '16px',
-  width: '600px',
-  height: '400px',
-  backgroundColor: '#1e1e1e',
-  color: '#ffffff',
-  borderRadius: '8px',
-  boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-  zIndex: 9998,
-  fontFamily: 'monospace',
-  fontSize: '12px',
-  overflow: 'hidden',
-  display: 'flex',
-  flexDirection: 'column',
+const theme = {
+  scheme: 'monokai',
+  base00: '#272822',
+  base01: '#383830',
+  base02: '#49483e',
+  base03: '#75715e',
+  base04: '#a59f85',
+  base05: '#f8f8f2',
+  base06: '#f5f4f1',
+  base07: '#f9f8f5',
+  base08: '#f92672',
+  base09: '#fd971f',
+  base0A: '#f4bf75',
+  base0B: '#a6e22e',
+  base0C: '#a1efe4',
+  base0D: '#66d9ef',
+  base0E: '#ae81ff',
+  base0F: '#cc6633',
 };
 
-/**
- * Tab button styles
- */
-const tabStyles: React.CSSProperties = {
-  padding: '8px 16px',
-  border: 'none',
-  backgroundColor: 'transparent',
-  color: '#ffffff',
-  cursor: 'pointer',
-  borderBottom: '2px solid transparent',
-  transition: 'all 0.2s ease',
-};
-
-const activeTabStyles: React.CSSProperties = {
-  ...tabStyles,
-  borderBottomColor: '#2196f3',
-  backgroundColor: 'rgba(33, 150, 243, 0.1)',
-};
-
-/**
- * Format timestamp for display
- */
-function formatTimestamp(timestamp: number): string {
-  return new Date(timestamp).toLocaleTimeString();
-}
-
-/**
- * Default log item renderer
- */
-const DefaultLogRenderer: React.FC<{ log: DebugLog; index: number }> = ({ log, index }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  
+function LogItem({ log }: { log: any }) {
   return (
-    <div
-      key={index}
-      style={{
-        marginBottom: '8px',
-        padding: '8px',
-        backgroundColor: '#2d2d2d',
-        borderRadius: '4px',
-        borderLeft: '3px solid #2196f3',
+    <ListItem
+      disableGutters
+      sx={{
+        mb: 2,
+        backgroundColor: '#272822',
+        borderRadius: 2,
+        boxShadow: 2,
+        p: 2,
+        overflow: 'auto',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
+        display: 'block',
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          cursor: 'pointer',
-        }}
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ color: '#888' }}>[{formatTimestamp(log.timestamp)}]</span>
-          <span style={{ color: '#4caf50', fontWeight: 'bold' }}>{log.type}</span>
-          {log.componentKey && (
-            <span style={{ color: '#ff9800' }}>{log.componentKey}</span>
-          )}
-        </div>
-        <span style={{ color: '#888' }}>{isExpanded ? '▼' : '▶'}</span>
-      </div>
-      
-      {isExpanded && (
-        <div style={{ marginTop: '8px', fontSize: '11px' }}>
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-            {JSON.stringify(log.data, null, 2)}
-          </pre>
-        </div>
-      )}
-    </div>
+      <ListItemText
+        primary={
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography component="span" color="text.secondary">
+              [{new Date(log.timestamp).toLocaleTimeString()}]
+            </Typography>
+            <Typography component="span" color="primary.main">
+              {log.type} :
+            </Typography>
+            {log.componentKey && (
+              <Typography component="span" color="info.main">
+                {log.componentKey}
+              </Typography>
+            )}
+          </Box>
+        }
+        secondary={
+          <Box sx={{ mt: 1, overflow: 'auto', maxWidth: '100%' }}>
+            <JSONTree data={log.data} theme={theme} invertTheme={false} />
+          </Box>
+        }
+      />
+    </ListItem>
   );
-};
+}
 
-/**
- * Debug panel component - Internal implementation
- */
-const DebugPanelImpl: React.FC<DebugPanelProps> = ({
-  className = '',
-  style = {},
-  position = 'fixed',
-  positioning = {},
-  tabs = ['timeline', 'middleware', 'reactions'],
-  CustomTabRenderer,
-  CustomLogRenderer = DefaultLogRenderer,
-  width = 600,
-  height = 400,
-  initialMinimized = false,
-  enableJsonPrettify = true,
-}) => {
-  const { buffer, isEnabled } = useDebug();
-  const [activeTab, setActiveTab] = useState<DebugPanelTab>('timeline');
-  const [isMinimized, setIsMinimized] = useState(initialMinimized);
+function TimelineTab() {
+  const { buffer } = useDebug();
+  const { logs } = buffer.getLogs();
 
-  // Get logs based on active tab
-  const filteredLogs = useMemo(() => {
-    const { logs } = buffer.getLogs();
-    
-    switch (activeTab) {
-      case 'middleware':
-        return logs.filter(log => log.type === 'middleware');
-      case 'reactions':
-        return logs.filter(log => log.type === 'reaction');
-      case 'components':
-        return logs.filter(log => log.type === 'component-renderer');
-      case 'timeline':
-      default:
-        return logs;
-    }
-  }, [buffer, activeTab]);
+  return (
+    <List>
+      {logs.map((log, index) => (
+        <LogItem key={index} log={log} />
+      ))}
+    </List>
+  );
+}
 
-  // Merge styles
-  const panelStyles: React.CSSProperties = {
-    ...defaultPanelStyles,
-    position,
-    width,
-    height: isMinimized ? '40px' : height,
-    ...positioning,
-    ...style,
-  };
+function MiddlewareTab() {
+  const { buffer } = useDebug();
+  const { logs } = buffer.getLogs();
+  const middlewareLogs = logs.filter((log) => log.type === 'middleware');
 
-  if (!isEnabled) {
+  return (
+    <List>
+      {middlewareLogs.map((log, index) => (
+        <LogItem key={index} log={log} />
+      ))}
+    </List>
+  );
+}
+
+function ReactionsTab() {
+  const { buffer } = useDebug();
+  const { logs } = buffer.getLogs();
+  const reactionLogs = logs.filter((log) => log.type === 'reaction');
+  const [defaultOpen, setDefaultOpen] = useState(true);
+  const [declarativeOpen, setDeclarativeOpen] = useState(true);
+
+  return (
+    <Box>
+      <Box
+        sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer', mb: 1 }}
+        onClick={() => setDefaultOpen((v) => !v)}
+      >
+        <IconButton size="small" sx={{ color: '#f5f4f1' }}>
+          {defaultOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+        </IconButton>
+        <Typography variant="h6" sx={{ color: '#f5f4f1' }}>
+          Default Reactions
+        </Typography>
+      </Box>
+      {defaultOpen && (
+        <List>
+          {reactionLogs
+            .filter((log) => log.data.type === 'default')
+            .map((log, index) => (
+              <LogItem key={index} log={log} />
+            ))}
+        </List>
+      )}
+
+      <Box
+        sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer', mt: 2, mb: 1 }}
+        onClick={() => setDeclarativeOpen((v) => !v)}
+      >
+        <IconButton size="small" sx={{ color: '#f5f4f1' }}>
+          {declarativeOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+        </IconButton>
+        <Typography variant="h6" sx={{ color: '#f5f4f1' }}>
+          Declarative Reactions
+        </Typography>
+      </Box>
+      {declarativeOpen && (
+        <List>
+          {reactionLogs
+            .filter((log) => log.data.type === 'declarative')
+            .map((log, index) => (
+              <LogItem key={index} log={log} />
+            ))}
+        </List>
+      )}
+    </Box>
+  );
+}
+
+export function DebugPanel() {
+  const { isEnabled } = useDebug();
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabType>('timeline');
+
+  if (process.env.NODE_ENV !== 'development' || !isEnabled) {
     return null;
   }
 
   return (
-    <div className={className} style={panelStyles}>
-      {/* Header */}
-      <div
-        style={{
+    <Paper
+      sx={{
+        position: 'fixed',
+        bottom: 80,
+        right: 16,
+        width: isMinimized ? 'calc(100% - 20px)' : 600,
+        height: isMinimized ? 'calc(100% - 100px)' : 400,
+        backgroundColor: '#272822',
+        zIndex: 9999,
+        boxShadow: 3,
+      }}
+    >
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          backgroundColor: '#333',
-          padding: '8px 16px',
-          borderBottom: '1px solid #555',
+          alignItems: 'space-between',
+          backgroundColor: '#272822',
         }}
       >
-        <div style={{ display: 'flex', gap: '4px' }}>
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              style={activeTab === tab ? activeTabStyles : tabStyles}
-              onClick={() => setActiveTab(tab)}
-            >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
-            </button>
-          ))}
-        </div>
-        
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <button
-            style={{
-              ...tabStyles,
-              padding: '4px 8px',
-              backgroundColor: '#444',
-              borderRadius: '4px',
-            }}
-            onClick={() => buffer.clear()}
-            title="Clear logs"
-          >
-            Clear
-          </button>
-          <button
-            style={{
-              ...tabStyles,
-              padding: '4px 8px',
-              backgroundColor: '#444',
-              borderRadius: '4px',
-            }}
-            onClick={() => setIsMinimized(!isMinimized)}
-            title={isMinimized ? 'Expand' : 'Minimize'}
-          >
-            {isMinimized ? '▲' : '▼'}
-          </button>
-        </div>
-      </div>
+        <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)}>
+          <Tab label="Timeline" value="timeline" sx={{ color: '#f5f4f1' }} />
+          <Tab label="Middleware" value="middleware" sx={{ color: '#f5f4f1' }} />
+          <Tab label="Reactions" value="reactions" sx={{ color: '#f5f4f1' }} />
+        </Tabs>
+        <IconButton onClick={() => setIsMinimized(!isMinimized)} sx={{ color: '#f5f4f1' }}>
+          {isMinimized ? <ExpandMoreIcon /> : <ExpandLessIcon />}
+        </IconButton>
+      </Box>
 
-      {/* Content */}
-      {!isMinimized && (
-        <div
-          style={{
-            flex: 1,
-            padding: '16px',
-            overflowY: 'auto',
-            backgroundColor: '#1e1e1e',
-          }}
-        >
-          {CustomTabRenderer ? (
-            <CustomTabRenderer
-              logs={filteredLogs}
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-            />
-          ) : (
-            <div>
-              {filteredLogs.length === 0 ? (
-                <div style={{ textAlign: 'center', color: '#888', padding: '20px' }}>
-                  No logs available for {activeTab}
-                </div>
-              ) : (
-                filteredLogs.map((log, index) => (
-                  <CustomLogRenderer key={index} log={log} index={index} />
-                ))
-              )}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+      <Box sx={{ p: 2, height: 'calc(100% - 48px)', overflow: 'auto', backgroundColor: '#484a41' }}>
+        {activeTab === 'timeline' && <TimelineTab />}
+        {activeTab === 'middleware' && <MiddlewareTab />}
+        {activeTab === 'reactions' && <ReactionsTab />}
+      </Box>
+    </Paper>
   );
-};
-
-/**
- * Debug panel component that only renders in development mode
- * and when debug is enabled.
- * 
- * @example
- * ```tsx
- * // Basic usage
- * <DebugPanel />
- * 
- * // With custom styling and tabs
- * <DebugPanel 
- *   tabs={['timeline', 'middleware']}
- *   style={{ width: '800px', height: '600px' }}
- * />
- * 
- * // With custom renderers
- * <DebugPanel 
- *   CustomLogRenderer={MyCustomLogRenderer}
- *   CustomTabRenderer={MyCustomTabRenderer}
- * />
- * ```
- */
-export const DebugPanel = withDebug(DebugPanelImpl);
-
-/**
- * Debug panel that always renders (for custom visibility control)
- */
-export const AlwaysVisibleDebugPanel = DebugPanelImpl; 
+}

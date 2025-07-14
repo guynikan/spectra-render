@@ -12,10 +12,6 @@ export interface FormFactoryContextType {
   components?: Record<string, ComponentConfig>;
   /** External context data available to all components */
   externalContext?: Record<string, any>;
-  /** Debug mode flag */
-  debug?: boolean;
-  /** Error handler for component rendering errors */
-  onError?: (error: Error, componentKey: string) => void;
 }
 
 /**
@@ -33,10 +29,6 @@ export interface FormFactoryProviderProps {
   components?: Record<string, ComponentConfig>;
   /** External context data available to all components */
   externalContext?: Record<string, any>;
-  /** Debug mode flag */
-  debug?: boolean;
-  /** Error handler for component rendering errors */
-  onError?: (error: Error, componentKey: string) => void;
   /** Child components */
   children: ReactNode;
 }
@@ -48,20 +40,16 @@ export const FormFactoryProvider: React.FC<FormFactoryProviderProps> = ({
   schema,
   components,
   externalContext,
-  debug = false,
-  onError,
   children,
 }) => {
-  const contextValue: FormFactoryContextType = {
+  const value: FormFactoryContextType = {
     schema,
     components,
     externalContext,
-    debug,
-    onError,
   };
 
   return (
-    <FormFactoryContext.Provider value={contextValue}>
+    <FormFactoryContext.Provider value={value}>
       {children}
     </FormFactoryContext.Provider>
   );
@@ -73,19 +61,14 @@ export const FormFactoryProvider: React.FC<FormFactoryProviderProps> = ({
  */
 export function useFormFactory(): FormFactoryContextType {
   const context = useContext(FormFactoryContext);
-  
   if (!context) {
-    throw new Error(
-      'useFormFactory must be used within a FormFactoryProvider. ' +
-      'Make sure to wrap your component with <FormFactoryProvider> or use <FormFactoryV2> which provides the context automatically.'
-    );
+    throw new Error('useFormFactory deve ser usado dentro de um FormFactoryProvider');
   }
-  
   return context;
 }
 
 /**
- * Hook to access the form schema from the context.
+ * Hook to access only the form schema.
  */
 export function useFormSchema(): FormSchema {
   const { schema } = useFormFactory();
@@ -93,7 +76,7 @@ export function useFormSchema(): FormSchema {
 }
 
 /**
- * Hook to access custom components from the context.
+ * Hook to access custom components.
  */
 export function useFormComponents(): Record<string, ComponentConfig> | undefined {
   const { components } = useFormFactory();
@@ -101,25 +84,9 @@ export function useFormComponents(): Record<string, ComponentConfig> | undefined
 }
 
 /**
- * Hook to access external context data.
+ * Hook to access external context.
  */
 export function useExternalContext(): Record<string, any> | undefined {
   const { externalContext } = useFormFactory();
   return externalContext;
-}
-
-/**
- * Hook to check if debug mode is enabled.
- */
-export function useFormDebug(): boolean {
-  const { debug } = useFormFactory();
-  return debug || false;
-}
-
-/**
- * Hook to access the error handler.
- */
-export function useFormErrorHandler(): ((error: Error, componentKey: string) => void) | undefined {
-  const { onError } = useFormFactory();
-  return onError;
 } 

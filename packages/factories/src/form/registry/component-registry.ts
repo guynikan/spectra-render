@@ -1,254 +1,132 @@
 import React from 'react';
-import type { FormComponentType } from '../schemas/form-schema.types';
 
-/**
- * Configuration object for registering a component in the form factory.
- */
-export interface ComponentConfig {
-  /** The React component to render */
+// Import renderers for defaultTypeRenderers
+import { FieldRenderer } from '../renderers/field-renderer';
+import { ContainerRenderer } from '../renderers/container-renderer'; 
+import { ContentRenderer } from '../renderers/content-renderer';
+import { FormSectionTitle } from '../components/form/form-section-title';
+import { FormSectionGroup } from '../components/form/form-section-group';
+import { FormSectionGroupContainer } from '../components/form/form-section-group-container';
+import { FormSectionContainer } from '../components/form/form-section-container';
+export type ComponentType = 'field' | 'container' | 'content' | 'addon';
+
+export type ComponentConfig = {
   component: React.ComponentType<any>;
-  /** The type category of the component */
-  type?: FormComponentType;
-  /** Display name for debugging */
+  type?: ComponentType;
   displayName?: string;
-  /** Default props applied to the component */
   defaultProps?: Record<string, any>;
-  /** Custom renderer for this component */
   renderer?: React.ComponentType<any>;
-}
+};
 
-/**
- * Props passed to component renderers.
- */
-export interface RendererProps {
-  componentKey: string;
-  schema: any; // Will be properly typed when we migrate schema types
-  ComponentToRender: React.ComponentType<any>;
-  mergedProps: Record<string, any>;
-}
-
-/**
- * Factory function to create a properly configured component config.
- * Automatically assigns default renderers and props based on component type.
- */
 export function createComponentConfig(
   config: Omit<ComponentConfig, 'renderer'> & { renderer?: React.ComponentType<any> },
 ): ComponentConfig {
   return {
     ...config,
-    renderer: config.renderer || (config.type ? getDefaultRenderer(config.type) : undefined),
-    defaultProps: {
-      ...getDefaultPropsForType(config.type),
-      ...config.defaultProps,
-    },
+    renderer: config.renderer || (config.type ? defaultTypeRenderers[config.type] : undefined),
+    defaultProps:
+      config.defaultProps || defaultTypeProps[config.type as keyof typeof defaultTypeProps],
   };
 }
 
-// Import the default renderers system
-import { getDefaultRenderer as getDefaultRendererFromSystem } from '../renderers/default-renderers';
+export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any>> = {
+  field: FieldRenderer,
+  container: ContainerRenderer,
+  content: ContentRenderer,
+  addon: ({ ComponentToRender, mergedProps }) => React.createElement(ComponentToRender, mergedProps),
+};
 
-/**
- * Get the default renderer for a given component type.
- */
-function getDefaultRenderer(type: FormComponentType): React.ComponentType<any> | undefined {
-  return getDefaultRendererFromSystem(type);
-}
+export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
+  field: { fullWidth: true },
+  container: {},
+  content: {},
+  addon: {},
+};
 
-/**
- * Get default props for a component type.
- */
-function getDefaultPropsForType(type?: FormComponentType): Record<string, any> {
-  if (!type) return {};
-  
-  const defaultTypeProps: Record<FormComponentType, Record<string, any>> = {
-    field: { fullWidth: true },
-    container: {},
-    content: {},
-    addon: {},
-  };
-  
-  return defaultTypeProps[type] || {};
-}
+// TODO: Replace with actual components when implementing
+const PlaceholderComponent = () => React.createElement('div', {}, 'Placeholder Component');
 
-/**
- * Base component registry class for managing form components.
- * Provides type-safe registration and retrieval of components.
- */
-export class FormComponentRegistry {
-  private registry = new Map<string, ComponentConfig>();
-  private overrides = new Map<string, Partial<ComponentConfig>>();
+export const defaultComponentRegistry: Record<string, ComponentConfig> = {
+  FormSectionTitle: createComponentConfig({
+    component: FormSectionTitle,
+    type: 'content',
+    displayName: 'FormSectionTitle',
+  }),
+  FormSectionGroup: createComponentConfig({
+    component: FormSectionGroup,
+    type: 'container',
+    displayName: 'FormSectionGroup',
+  }),
+  FormSectionGroupContainer: createComponentConfig({
+    component: FormSectionGroupContainer,
+    type: 'container',
+    displayName: 'FormSectionGroupContainer',
+  }),
+  FormSectionContainer: createComponentConfig({
+    component: FormSectionContainer,
+    type: 'container',
+    displayName: 'FormSectionContainer',
+  }),
+  Tooltip: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'addon',
+    displayName: 'Tooltip',
+  }),
+  // InputText: createComponentConfig({
+  //   component: PlaceholderComponent,
+  //   type: 'field',
+  //   displayName: 'InputText',
+  // }),
+  InputSelect: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'InputSelect',
+  }),
+  InputCheckbox: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'InputCheckbox',
+  }),
+  DatePicker: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'DatePicker',
+  }),
+  InputCpf: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'InputCpf',
+  }),
+  InputPhone: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'InputPhone',
+  }),
+  InputAutocomplete: createComponentConfig({
+    component: PlaceholderComponent,
+    type: 'field',
+    displayName: 'InputAutocomplete',
+  }),
+};
 
-  /**
-   * Register a component in the registry.
-   */
-  register(name: string, config: ComponentConfig): void {
-    this.registry.set(name, config);
-  }
+const registryOverrides = new Map<string, Partial<ComponentConfig>>();
 
-  /**
-   * Register multiple components at once.
-   */
-  registerMany(components: Record<string, ComponentConfig>): void {
-    Object.entries(components).forEach(([name, config]) => {
-      this.register(name, config);
-    });
-  }
+export const registerComponent = (name: string, config: Partial<ComponentConfig>) => {
+  registryOverrides.set(name, {
+    ...registryOverrides.get(name),
+    ...config,
+  });
+};
 
-  /**
-   * Add or update component overrides (for customization).
-   */
-  override(name: string, config: Partial<ComponentConfig>): void {
-    this.overrides.set(name, {
-      ...this.overrides.get(name),
-      ...config,
-    });
-  }
+export const getComponentRegistry = (): Record<string, ComponentConfig> => {
+  const merged = { ...defaultComponentRegistry };
 
-  /**
-   * Get a component configuration by name.
-   */
-  get(name: string): ComponentConfig | undefined {
-    const base = this.registry.get(name);
-    if (!base) return undefined;
-
-    const override = this.overrides.get(name);
-    if (!override) return base;
-
-    return {
-      ...base,
+  for (const [name, override] of Array.from(registryOverrides.entries())) {
+    merged[name] = {
+      ...merged[name],
       ...override,
-      defaultProps: {
-        ...base.defaultProps,
-        ...override.defaultProps,
-      },
     };
   }
 
-  /**
-   * Get all registered components with overrides applied.
-   */
-  getAll(): Record<string, ComponentConfig> {
-    const result: Record<string, ComponentConfig> = {};
-    
-    for (const [name] of this.registry) {
-      const config = this.get(name);
-      if (config) {
-        result[name] = config;
-      }
-    }
-    
-    return result;
-  }
-
-  /**
-   * Check if a component is registered.
-   */
-  has(name: string): boolean {
-    return this.registry.has(name);
-  }
-
-  /**
-   * Remove a component from the registry.
-   */
-  unregister(name: string): boolean {
-    this.overrides.delete(name);
-    return this.registry.delete(name);
-  }
-
-  /**
-   * Clear all overrides.
-   */
-  clearOverrides(): void {
-    this.overrides.clear();
-  }
-
-  /**
-   * Get all component names.
-   */
-  getComponentNames(): string[] {
-    return Array.from(this.registry.keys());
-  }
-
-  /**
-   * Get components by type.
-   */
-  getByType(type: FormComponentType): Record<string, ComponentConfig> {
-    const result: Record<string, ComponentConfig> = {};
-    
-    for (const [name] of this.registry) {
-      const config = this.get(name);
-      if (config?.type === type) {
-        result[name] = config;
-      }
-    }
-    
-    return result;
-  }
-}
-
-// Global registry instance
-const globalFormRegistry = new FormComponentRegistry();
-
-/**
- * Register a component in the global form registry.
- */
-export function registerFormComponent(name: string, config: ComponentConfig): void {
-  globalFormRegistry.register(name, config);
-}
-
-/**
- * Register multiple components in the global form registry.
- */
-export function registerFormComponents(components: Record<string, ComponentConfig>): void {
-  globalFormRegistry.registerMany(components);
-}
-
-/**
- * Add component overrides to the global form registry.
- */
-export function overrideFormComponent(name: string, config: Partial<ComponentConfig>): void {
-  globalFormRegistry.override(name, config);
-}
-
-/**
- * Get the global form component registry.
- */
-export function getFormComponentRegistry(): FormComponentRegistry {
-  return globalFormRegistry;
-}
-
-/**
- * Get a component from the global registry.
- */
-export function getFormComponent(name: string): ComponentConfig | undefined {
-  return globalFormRegistry.get(name);
-}
-
-/**
- * Get all components from the global registry.
- */
-export function getAllFormComponents(): Record<string, ComponentConfig> {
-  return globalFormRegistry.getAll();
-}
-
-/**
- * Legacy compatibility function - maintains API compatibility.
- * @deprecated Use getFormComponentRegistry().getAll() instead
- */
-export function getComponentRegistry(): Record<string, ComponentConfig> {
-  return getAllFormComponents();
-}
-
-/**
- * Legacy compatibility function - maintains API compatibility.
- * @deprecated Use registerFormComponent instead
- */
-export function registerComponent(name: string, config: Partial<ComponentConfig>): void {
-  if (globalFormRegistry.has(name)) {
-    globalFormRegistry.override(name, config);
-  } else {
-    // If it's a new component, we need a full config
-    const fullConfig = config as ComponentConfig;
-    globalFormRegistry.register(name, fullConfig);
-  }
-} 
+  return merged;
+}; 
