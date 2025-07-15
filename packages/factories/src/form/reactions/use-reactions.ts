@@ -14,8 +14,8 @@ interface UseReactionsProps {
 }
 
 export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsProps) {
-  const form = useFormContext();
   const formValues = useWatch();
+  const formContext = useFormContext();
   const { schema: fullSchema } = useFormFactory();
   const debug = useDebug();
 
@@ -24,7 +24,7 @@ export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsPr
       fieldKey,
       schema,
       fullSchema,
-      form,
+      form: formContext,
       setFieldProps,
       debug,
     };
@@ -36,7 +36,7 @@ export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsPr
     const reactions = schema['x-reactions'];
     if (reactions && typeof reactions === 'object') {
       const dynamicProps: Record<string, any> = {};
-      const context = { $form: form.getValues() };
+      const context = { $form: formContext.getValues() };
 
       for (const [prop, rawExpression] of Object.entries(reactions)) {
         if (typeof rawExpression === 'string') {
@@ -55,7 +55,7 @@ export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsPr
                     expression: cleanExpression,
                     context: {
                       prop,
-                      formValues: form.getValues(),
+                      formValues: formContext.getValues(),
                       schema,
                     },
                     result: value,

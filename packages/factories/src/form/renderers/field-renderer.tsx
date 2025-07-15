@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useFormContext } from 'react-hook-form';
 import { FormField } from '../components/form/form-field';
 import { MiddlewareFn } from '../middlewares/types';
 import { applyMiddlewares } from '../middlewares/apply';
@@ -13,11 +12,12 @@ import { useReactions } from '../reactions/use-reactions';
 import { useFormFactory } from '../contexts/form-factory-context';
 import { useDebug } from '../../debug/debug-context';
 import { withPhoneValidation } from '../middlewares/with-phone-validation';
+import { useFormContext } from 'react-hook-form';
 
 interface FieldRendererProps {
   componentKey: string;
   schema: any;
-  ComponentToRender: React.ComponentType<any>;
+  ComponentToRender: (props: any) => JSX.Element;
   mergedProps: any;
 }
 
@@ -27,9 +27,9 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
   ComponentToRender,
   mergedProps,
 }) => {
-  const { watch } = useFormContext();
   const { externalContext = {} } = useFormFactory();
-  const formValues = watch();
+  const formContext = useFormContext();
+  const formValues = formContext.watch();
   const [dynamicProps, setDynamicProps] = useState({});
   const debug = useDebug();
 
@@ -65,7 +65,7 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
 
   return (
     <FormField key={componentKey} {...(schema['x-ui'] || {})}>
-      <ComponentToRender {...processedFieldProps} {...dynamicProps} />
+      {ComponentToRender({ ...processedFieldProps, ...dynamicProps })}
     </FormField>
   );
 };

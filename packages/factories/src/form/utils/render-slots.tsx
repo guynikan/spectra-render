@@ -14,7 +14,7 @@ export function renderSlots(slots: SlotsSchema = {}): Record<string, ReactNode> 
   Object.entries(slots).forEach(([slotName, slotSchema]) => {
     const registry = getComponentRegistry();
     const slotComponentConfig = registry[slotSchema['x-component']];
-    const Component = slotComponentConfig?.component;
+    const Component = slotComponentConfig?.render;
 
     if (!Component) {
       console.warn(`Component not found for slot: ${slotSchema['x-component']}`);

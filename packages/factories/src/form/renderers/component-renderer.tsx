@@ -19,10 +19,10 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = ({
   schema,
   parentProps = {},
 }) => {
-  const { watch } = useFormContext();
+  const formContext = useFormContext();
   const debug = useDebug();
   const { components = {}, externalContext = {} } = useFormFactory();
-  const formState = watch();
+  const formState = formContext.watch();
 
   const registry = getComponentRegistry();
 
@@ -47,7 +47,7 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = ({
     );
   }
 
-  const ComponentToRender = config.component;
+  const ComponentToRender = config.render;
 
   const baseProps = {
     ...config.defaultProps,

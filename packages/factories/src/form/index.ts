@@ -1,6 +1,5 @@
 // Form components
 export * from './components';
-export * from './composers';
 export * from './factories';
 export * from './registry';
 export * from './renderers';
@@ -16,10 +15,4 @@ export * from './middlewares';
 export * from './reactions';
 
 // Types
-export * from './types';
-
-// Temporary placeholder to prevent module errors
-export const FormFactory = {
-  version: '2.0.0',
-  status: 'migrating',
-}; 
+export * from './types'; 
