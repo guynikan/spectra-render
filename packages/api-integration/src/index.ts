@@ -1,12 +1,9 @@
 /**
- * @spectra-render/core-integration
+ * @spectra-render/api-integration
  * 
  * Integration system for configuration of backends and state management
  * for Spectra Render factories.
  */
-
-// Configuration system
-export * from './config';
 
 // Service integrations 
 export * from './services';
@@ -16,13 +13,6 @@ export * from './hooks';
 
 // Types
 export * from './types';
-
-// Validation
-export {
-  isValidSpectraConfig,
-  validateSpectraConfig, 
-  createConfigFromEnv,
-} from './config/validation';
 
 // Temporary placeholder
 export const CoreIntegration = {

@@ -1,4 +1,4 @@
-// Re-export from core-integration if available, otherwise define here
+// Re-export from api-integration if available, otherwise define here
 // export type {
 //   SegmentValue,
 //   default as SegmentsAvailableResponse,
@@ -21,7 +21,7 @@ export interface UseSegmentGUIDsResult {
   refetch: () => void;
 }
 
-// TODO: Define SegmentValue locally or import from core-integration
+// TODO: Define SegmentValue locally or import from api-integration
 export interface SegmentValue {
   id: string;
   name: string;

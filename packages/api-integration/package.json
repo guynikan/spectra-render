@@ -1,7 +1,7 @@
 {
-  "name": "@spectra-render/core-integration",
+  "name": "@spectra-render/api-integration",
   "version": "1.0.0",
-  "description": "Backend integration hooks and services for Spectra Render",
+  "description": "API integration hooks and services for Spectra Render",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -25,6 +25,7 @@
     "@tanstack/react-query": ">=5.0.0"
   },
   "dependencies": {
+    "@spectra-render/core": "workspace:*",
     "zod": "^3.22.4"
   },
   "devDependencies": {

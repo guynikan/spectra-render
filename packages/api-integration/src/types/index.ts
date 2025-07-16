@@ -50,14 +50,12 @@ export interface UseSegmentGUIDsResult {
   refetch: () => void;
 }
 
-// Configuration types
-export interface SpectraConfig {
+// API Configuration types (specific to API integration)
+export interface ApiConfig {
   /** Base URL of the API (ex: https://api.exemplo.com) */
   baseUrl: string;
   /** Default tenant to use when not specified */
   defaultTenant?: string;
-  /** Application environment */
-  environment?: 'development' | 'staging' | 'production';
   /** Cache settings */
   cache?: {
     /** Cache time in milliseconds (default: 5min) */
@@ -67,8 +65,6 @@ export interface SpectraConfig {
     /** Delay between retries in milliseconds (default: 1000) */
     retryDelay?: number;
   };
-  /** Habilitar debug mode */
-  debug?: boolean;
 }
 
 // Types for factory

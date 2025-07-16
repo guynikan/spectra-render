@@ -3,7 +3,16 @@ import {
   SchemaByContextResponse, 
   SchemaByContextParams 
 } from '../types';
-import { getApiEndpoints } from '../config';
+/**
+ * Constrói os endpoints da API
+ */
+function getApiEndpoints(baseUrl: string) {
+  const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+  return {
+    segmentsAvailable: `${cleanBaseUrl}/configuration/segments/available`,
+    schemaByContext: `${cleanBaseUrl}/configuration/by-context`,
+  };
+}
 
 /**
  * Serviço genérico para buscar segments disponíveis

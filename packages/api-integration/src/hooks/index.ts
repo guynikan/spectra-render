@@ -10,7 +10,7 @@ import {
   SchemaConfig,
   SchemaByContextParams
 } from '../types';
-import { useSpectraConfig } from '../config';
+import { getSpectraConfig } from '@spectra-render/core';
 import { fetchSegmentsAvailable, fetchSchemaByContext } from '../services';
 
 /**
@@ -22,7 +22,12 @@ import { fetchSegmentsAvailable, fetchSchemaByContext } from '../services';
 export function useAvailableSegments(
   segmentValues: UserSegmentValues | null,
 ): UseAvailableSegmentsReturn {
-  const { baseUrl, defaultTenant, cache } = useSpectraConfig();
+  const config = getSpectraConfig();
+  const { baseUrl, defaultTenant, cache } = config.api || {};
+  
+  if (!baseUrl) {
+    throw new Error('baseUrl is required in the API configuration');
+  }
   
   const query = useQuery({
     queryKey: ['segments-available', baseUrl],
@@ -52,9 +57,9 @@ export function useAvailableSegments(
       }
       
       // Buscar GUID do defaultTenant se disponível na API
-      const tenantSegments = query.data.tenant;
+      const tenantSegments = (query.data as any).tenant;
       if (tenantSegments) {
-        const tenantSegment = tenantSegments.find((s) => s.value === defaultTenant);
+        const tenantSegment = tenantSegments.find((s: any) => s.value === defaultTenant);
         if (tenantSegment) {
           return [tenantSegment.id];
         }
@@ -67,9 +72,9 @@ export function useAvailableSegments(
     const foundGUIDs: SegmentGUIDs = [];
     
     if (tenant) {
-      const tenantSegments = query.data.tenant;
+      const tenantSegments = (query.data as any).tenant;
       if (tenantSegments) {
-        const tenantSegment = tenantSegments.find((s) => s.value === tenant);
+        const tenantSegment = tenantSegments.find((s: any) => s.value === tenant);
         if (tenantSegment) {
           foundGUIDs.push(tenantSegment.id);
         }
@@ -77,9 +82,9 @@ export function useAvailableSegments(
     }
     
     if (role) {
-      const roleSegments = query.data.role;
+      const roleSegments = (query.data as any).role;
       if (roleSegments) {
-        const roleSegment = roleSegments.find((s) => s.value === role);
+        const roleSegment = roleSegments.find((s: any) => s.value === role);
         if (roleSegment) {
           foundGUIDs.push(roleSegment.id);
         }
@@ -87,9 +92,9 @@ export function useAvailableSegments(
     }
     
     if (status) {
-      const statusSegments = query.data.status;
+      const statusSegments = (query.data as any).status;
       if (statusSegments) {
-        const statusSegment = statusSegments.find((s) => s.value === status);
+        const statusSegment = statusSegments.find((s: any) => s.value === status);
         if (statusSegment) {
           foundGUIDs.push(statusSegment.id);
         }
@@ -97,9 +102,9 @@ export function useAvailableSegments(
     }
     
     if (plan) {
-      const planSegments = query.data.plan;
+      const planSegments = (query.data as any).plan;
       if (planSegments) {
-        const planSegment = planSegments.find((s) => s.value === plan);
+        const planSegment = planSegments.find((s: any) => s.value === plan);
         if (planSegment) {
           foundGUIDs.push(planSegment.id);
         }
@@ -107,9 +112,9 @@ export function useAvailableSegments(
     }
     
     if (locale) {
-      const localeSegments = query.data.locale;
+      const localeSegments = (query.data as any).locale;
       if (localeSegments) {
-        const localeSegment = localeSegments.find((s) => s.value === locale);
+        const localeSegment = localeSegments.find((s: any) => s.value === locale);
         if (localeSegment) {
           foundGUIDs.push(localeSegment.id);
         }
@@ -135,7 +140,12 @@ export function useAvailableSegments(
 export function useSchemaByContext(
   params: SchemaByContextParams | null,
 ): UseSchemaByContextReturn {
-  const { baseUrl, cache } = useSpectraConfig();
+  const config = getSpectraConfig();
+  const { baseUrl, cache } = config.api || {};
+  
+  if (!baseUrl) {
+    throw new Error('baseUrl is required in the API configuration');
+  }
   
   const query = useQuery({
     queryKey: [
