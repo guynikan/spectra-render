@@ -97,5 +97,3 @@ We welcome contributions! Please see our contributing guidelines for more detail
 **Proprietary Software** - All rights reserved.
 
 This software is proprietary and confidential. Unauthorized copying, distribution, or use is strictly prohibited. See [LICENSE](./LICENSE) for full terms.
-
-For commercial licensing inquiries, please contact us at [your-email@example.com]. 
