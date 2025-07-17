@@ -88,10 +88,6 @@ pnpm dev
 - [Factories Package](./packages/factories/README.md)
 - [API Integration Package](./packages/api-integration/README.md)
 
-## 🤝 Contributing
-
-We welcome contributions! Please see our contributing guidelines for more details.
-
 ## 📄 License
 
 **Proprietary Software** - All rights reserved.
