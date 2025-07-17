@@ -1,16 +1,35 @@
 import React from 'react';
-import { getFormFactoryConfig, getDebugConfig } from '@spectra-render/core';
+// @ts-ignore - temporary until core is built
+import { getFormFactoryConfig, getMenuFactoryConfig, getDebugConfig } from '@spectra-render/core';
 
 // Import renderers for defaultTypeRenderers
-import { FieldRenderer } from '../renderers/field-renderer';
-import { ContainerRenderer } from '../renderers/container-renderer'; 
-import { ContentRenderer } from '../renderers/content-renderer';
-import { FormSectionTitle } from '../components/form/form-section-title';
-import { FormSectionGroup } from '../components/form/form-section-group';
-import { FormSectionGroupContainer } from '../components/form/form-section-group-container';
-import { FormSectionContainer } from '../components/form/form-section-container';
+import { FieldRenderer } from '../../form/renderers/field-renderer';
+import { ContainerRenderer } from '../../form/renderers/container-renderer'; 
+import { ContentRenderer } from '../../form/renderers/content-renderer';
+import { ItemRenderer } from '../../menu/renderers/item-renderer';
 
-export type ComponentType = 'field' | 'container' | 'content' | 'addon';
+// Use direct imports with proper error handling
+function getFormConfig() {
+  try {
+    const config = getFormFactoryConfig();
+    return config;
+  } catch (error) {
+    console.warn('Could not load form factory config:', error);
+    return null;
+  }
+}
+
+function getMenuConfig() {
+  try {
+    const config = getMenuFactoryConfig();
+    return config;
+  } catch (error) {
+    console.warn('Could not load menu factory config:', error);
+    return null;
+  }
+}
+
+export type ComponentType = 'field' | 'container' | 'content' | 'addon' | 'menu-item';
 
 export type ComponentConfig = {
   render: (props: any) => JSX.Element;
@@ -38,6 +57,7 @@ export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any
   container: ContainerRenderer,
   content: ContentRenderer,
   addon: ({ ComponentToRender, mergedProps }) => ComponentToRender(mergedProps),
+  'menu-item': ItemRenderer,
 };
 
 export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
@@ -45,72 +65,10 @@ export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
   container: {},
   content: {},
   addon: {},
+  'menu-item': {},
 };
 
-// TODO: Replace with actual components when implementing
-const PlaceholderComponent = () => React.createElement('div', {}, 'Placeholder Component');
-
 export const defaultComponentRegistry: Record<string, ComponentConfig> = {
-  // FormSectionTitle: createComponentConfig({
-  //   component: FormSectionTitle,
-  //   type: 'content',
-  //   displayName: 'FormSectionTitle',
-  // }),
-  // FormSectionGroup: createComponentConfig({
-  //   component: FormSectionGroup,
-  //   type: 'container',
-  //   displayName: 'FormSectionGroup',
-  // }),
-  // FormSectionGroupContainer: createComponentConfig({
-  //   component: FormSectionGroupContainer,
-  //   type: 'container',
-  //   displayName: 'FormSectionGroupContainer',
-  // }),
-  // FormSectionContainer: createComponentConfig({
-  //   component: FormSectionContainer,
-  //   type: 'container',
-  //   displayName: 'FormSectionContainer',
-  // }),
-  // Tooltip: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'addon',
-  //   displayName: 'Tooltip',
-  // }),
-  // InputText: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputText',
-  // }),
-  // InputSelect: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputSelect',
-  // }),
-  // InputCheckbox: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputCheckbox',
-  // }),
-  // DatePicker: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'DatePicker',
-  // }),
-  // InputCpf: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputCpf',
-  // }),
-  // InputPhone: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputPhone',
-  // }),
-  // InputAutocomplete: createComponentConfig({
-  //   component: PlaceholderComponent,
-  //   type: 'field',
-  //   displayName: 'InputAutocomplete',
-  // }),
 };
 
 const registryOverrides = new Map<string, Partial<ComponentConfig>>();
@@ -130,8 +88,8 @@ export const registerComponent = (name: string, config: Partial<ComponentConfig>
  * 2. globalConfig.components (client configuration via SpectraConfig)
  * 3. registryOverrides (overrides via registerComponent)
  */
-export const getComponentRegistry = (): Record<string, ComponentConfig> => {
-  const factoryConfig = getFormFactoryConfig();
+export const getComponentRegistry = (factoryType: 'form' | 'menu' = 'form'): Record<string, ComponentConfig> => {
+  const factoryConfig = factoryType === 'menu' ? getMenuConfig() : getFormConfig();
   const debugConfig = getDebugConfig();
   
   // Start with built-in components
@@ -154,7 +112,6 @@ export const getComponentRegistry = (): Record<string, ComponentConfig> => {
       ...override,
     };
   }
-
 
   return merged;
 };

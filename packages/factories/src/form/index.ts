@@ -1,7 +1,6 @@
 // Form components
 export * from './components';
 export * from './factories';
-export * from './registry';
 export * from './renderers';
 
 // Form hooks and contexts
@@ -14,5 +13,6 @@ export * from './middlewares';
 // Reactions system
 export * from './reactions';
 
-// Types
-export * from './types'; 
+// Types and Schemas
+export * from './types';
+export * from './schemas'; 

@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { getComponentRegistry } from '../registry/component-registry';
+import { getComponentRegistry } from '../../shared/registry/component-registry';
 
 export interface SlotsSchema {
   [slotName: string]: {

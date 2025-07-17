@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "menu-schema",
+  "type": "object",
+  "description": "Schema principal do menu declarativo. Espera um objeto com chave 'type' e um conjunto de itens dentro de 'properties'.",
+  "properties": {
+    "type": { "const": "object", "description": "Tipo raiz do schema. Sempre será 'object'." },
+    "x-component": {
+      "const": "MenuContainer",
+      "description": "Nome do componente visual que será renderizado para o menu."
+    },
+    "x-component-props": {
+      "type": "object",
+      "description": "Props adicionais passadas para o componente visual do menu.",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "enum": ["horizontal", "vertical"],
+          "description": "Orientação do menu."
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["sideMenu", "tabs", "breadcrumb"],
+          "description": "Variante visual do menu."
+        },
+        "sx": {
+          "type": "object",
+          "description": "Propriedades de estilo Material UI."
+        }
+      },
+      "additionalProperties": true
+    },
+    "x-ui": {
+      "type": "object",
+      "description": "Configurações de layout e estilo visual do menu.",
+      "properties": {
+        "order": {
+          "type": "number",
+          "description": "Ordem de exibição do menu."
+        }
+      },
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "description": "Conjunto de itens do menu. Cada chave representa um item identificado por um nome único.",
+      "patternProperties": { "^.*$": { "$ref": "#/$defs/MenuItemContainer" } },
+      "additionalProperties": false
+    }
+  },
+  "required": ["type", "x-component", "properties"],
+  "additionalProperties": false,
+  "$defs": {
+    "MenuItemContainer": {
+      "type": "object",
+      "description": "Container de um item do menu. Pode ser um link, botão ou dropdown.",
+      "properties": {
+        "type": {
+          "const": "object",
+          "description": "Sempre deve ser 'object'. Define que esta chave representa uma estrutura de objeto."
+        },
+        "x-component": {
+          "type": "string",
+          "enum": ["MenuLink", "MenuButton", "MenuDropdown"],
+          "description": "Nome do componente visual que será renderizado para este item."
+        },
+        "x-component-props": {
+          "type": "object",
+          "description": "Props específicas do componente do item de menu.",
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Texto do item de menu. Suporta variáveis {variableName} e $external.variableName."
+            },
+            "href": {
+              "type": "string",
+              "description": "URL de destino (para MenuLink)."
+            },
+            "target": {
+              "type": "string",
+              "enum": ["_blank", "_self", "_parent", "_top"],
+              "description": "Target do link (para MenuLink)."
+            },
+            "icon": {
+              "type": "string",
+              "description": "Ícone do item de menu."
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Se o item está ativo/selecionado."
+            },
+            "disabled": {
+              "type": "boolean",
+              "description": "Se o item está desabilitado."
+            },
+            "sx": {
+              "type": "object",
+              "description": "Propriedades de estilo Material UI."
+            }
+          },
+          "additionalProperties": true
+        },
+        "x-ui": {
+          "type": "object",
+          "description": "Configurações de layout e estilo visual do item.",
+          "properties": {
+            "order": {
+              "type": "number",
+              "description": "Ordem de exibição do item."
+            }
+          },
+          "additionalProperties": false
+        },
+        "properties": {
+          "type": "object",
+          "description": "Subitens do menu (para MenuDropdown).",
+          "patternProperties": { "^.*$": { "$ref": "#/$defs/MenuItemContainer" } },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    }
+  }
+} 

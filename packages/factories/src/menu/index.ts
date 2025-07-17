@@ -1,5 +1,9 @@
-// Menu Factory (future implementation)
-export const MenuFactory = {
-  version: '2.0.0',
-  status: 'planned',
-}; 
+// Menu components
+export * from './factories';
+export * from './contexts';
+export * from './composers';
+export * from './renderers';
+export * from './middlewares';
+
+// Menu schemas and types
+export * from './schemas'; 

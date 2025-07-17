@@ -1,12 +1,10 @@
-import { defineConfig } from 'tsup';
+import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ['src/index.ts'],
-  format: ['cjs', 'esm'],
-  dts: false, // Let tsc handle types
+  entry: ["src/index.ts"],
+  format: ["esm", "cjs"],
+  dts: false, // Generate types separately with tsc
+  splitting: false,
   sourcemap: true,
   clean: true,
-  external: ['react', 'react-dom'],
-  treeshake: true,
-  splitting: false,
 }); 

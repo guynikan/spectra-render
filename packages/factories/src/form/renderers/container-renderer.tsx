@@ -1,6 +1,6 @@
 'use client';
 
-import { ComponentRenderer } from './component-renderer';
+import { FormComponentRenderer } from './form-component-renderer';
 
 interface ContainerRendererProps {
   componentKey: string;
@@ -24,7 +24,7 @@ export const ContainerRenderer: React.FC<ContainerRendererProps> = ({
   return (
     <ComponentToRender key={componentKey} {...mergedProps}>
       {Object.entries(properties).map(([childKey, childSchema]) => (
-        <ComponentRenderer
+        <FormComponentRenderer
           key={childKey}
           componentKey={childKey}
           schema={childSchema}

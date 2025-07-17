@@ -5,8 +5,8 @@ import { FormFactoryContext } from '../contexts/form-factory-context';
 import { DebugProvider } from '../../debug/debug-context';
 import { DebugPanel } from '../../debug/debug-panel';
 import { DebugButton } from '../../debug/debug-button';
-import { ComponentRenderer } from '../renderers/component-renderer';
-import type { ComponentConfig } from '../registry/component-registry';
+import { FormComponentRenderer } from '../renderers/form-component-renderer';
+import type { ComponentConfig } from '../../shared/registry/component-registry';
 import type { FormSchema } from '../schemas/form-schema.types';
 
 export interface FormFactoryProps {
@@ -36,7 +36,7 @@ export function FormFactory({
       <FormProvider {...formContext}>
         <FormFactoryContext.Provider value={{ schema, components, externalContext }}>
           {getOrderedProperties(schema.properties).map(([key, section]) => (
-            <ComponentRenderer key={key} componentKey={key} schema={section} />
+            <FormComponentRenderer key={key} componentKey={key} schema={section} />
           ))}
           <DebugPanel />
           <DebugButton />
