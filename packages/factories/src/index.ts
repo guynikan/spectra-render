@@ -9,22 +9,3 @@ export * from './shared';
 
 // Debug system
 export * from './debug';
-
-// Main factory information
-export const SpectaFactories = {
-  version: '2.0.0',
-  status: 'in-progress',
-  completed: [
-    'Form Factory V2',
-    'Form Composer',
-    'Component Registry',
-    'Renderers System',
-    'Schemas System',
-    'Debug System',
-  ],
-  next: [
-    'Menu Factory',
-    'Dashboard Factory',
-    'Core Integration System',
-  ],
-}; 

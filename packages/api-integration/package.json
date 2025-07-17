@@ -2,6 +2,26 @@
   "name": "@spectra-render/api-integration",
   "version": "1.0.0",
   "description": "API integration hooks and services for Spectra Render",
+  "keywords": ["react", "api", "hooks", "integration", "react-query", "typescript"],
+  "author": "Your Name <your.email@example.com>",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vntrx/spectra-render.git",
+    "directory": "packages/api-integration"
+  },
+  "homepage": "https://github.com/vntrx/spectra-render#readme",
+  "bugs": {
+    "url": "https://github.com/vntrx/spectra-render/issues"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

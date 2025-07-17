@@ -2,6 +2,26 @@
   "name": "@spectra-render/factories",
   "version": "1.0.0",
   "description": "Reusable factory components for forms, menus, and more",
+  "keywords": ["react", "form", "factory", "components", "mui", "hooks", "typescript"],
+  "author": "Your Name <your.email@example.com>",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vntrx/spectra-render.git",
+    "directory": "packages/factories"
+  },
+  "homepage": "https://github.com/vntrx/spectra-render#readme",
+  "bugs": {
+    "url": "https://github.com/vntrx/spectra-render/issues"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
