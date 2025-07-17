@@ -1,5 +1,5 @@
 /**
- * @spectra-render/api-integration
+ * @vntrx/spectra-render-api-integration
  * 
  * Integration system for configuration of backends and state management
  * for Spectra Render factories.

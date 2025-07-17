@@ -1,6 +1,6 @@
 import React from 'react';
 // @ts-ignore - temporary until core is built
-import { getFormFactoryConfig, getMenuFactoryConfig, getDebugConfig } from '@spectra-render/core';
+import { getFormFactoryConfig, getMenuFactoryConfig, getDebugConfig } from '@vntrx/spectra-render-core';
 
 // Import renderers for defaultTypeRenderers
 import { FieldRenderer } from '../../form/renderers/field-renderer';

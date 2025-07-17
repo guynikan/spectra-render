@@ -1,5 +1,5 @@
 {
-  "name": "@spectra-render/core",
+  "name": "@vntrx/spectra-render-core",
   "version": "1.0.0",
   "description": "Core configuration and shared utilities for Spectra Render",
   "keywords": ["react", "form", "factory", "spectra", "config", "typescript"],

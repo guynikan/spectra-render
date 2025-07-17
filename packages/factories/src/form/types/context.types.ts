@@ -1,5 +1,5 @@
-// TODO: Import from @spectra-render/api-integration when package linking is configured
-// import type { SegmentGUIDs } from '@spectra-render/api-integration';
+// TODO: Import from @vntrx/spectra-render-api-integration when package linking is configured
+// import type { SegmentGUIDs } from '@vntrx/spectra-render-api-integration';
 
 // Temporary local type - will be imported from api-integration
 export type SegmentGUIDs = string[];

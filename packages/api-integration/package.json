@@ -1,5 +1,5 @@
 {
-  "name": "@spectra-render/api-integration",
+  "name": "@vntrx/spectra-render-api-integration",
   "version": "1.0.0",
   "description": "API integration hooks and services for Spectra Render",
   "keywords": ["react", "api", "hooks", "integration", "react-query", "typescript"],
@@ -45,7 +45,7 @@
     "@tanstack/react-query": ">=5.0.0"
   },
   "dependencies": {
-    "@spectra-render/core": "workspace:*",
+    "@vntrx/spectra-render-core": "workspace:*",
     "zod": "^3.22.4"
   },
   "devDependencies": {

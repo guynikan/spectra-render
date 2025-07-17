@@ -1,5 +1,5 @@
 {
-  "name": "@spectra-render/factories",
+  "name": "@vntrx/spectra-render-factories",
   "version": "1.0.0",
   "description": "Reusable factory components for forms, menus, and more",
   "keywords": ["react", "form", "factory", "components", "mui", "hooks", "typescript"],
@@ -62,7 +62,7 @@
     "react-hook-form-mui": "7.4.1"
   },
   "dependencies": {
-    "@spectra-render/core": "workspace:*",
+    "@vntrx/spectra-render-core": "workspace:*",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@mui/icons-material": "^5.15.15",

@@ -10,7 +10,7 @@ import {
   SchemaConfig,
   SchemaByContextParams
 } from '../types';
-import { getSpectraConfig } from '@spectra-render/core';
+import { getSpectraConfig } from '@vntrx/spectra-render-core';
 import { fetchSegmentsAvailable, fetchSchemaByContext } from '../services';
 
 /**
