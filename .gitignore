@@ -57,3 +57,5 @@ pids/
 
 # Changesets
 .changeset/ 
+
+.npmrc
