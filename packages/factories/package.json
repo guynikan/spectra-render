@@ -45,6 +45,11 @@
       "types": "./dist/shared/index.d.ts",
       "import": "./dist/shared/index.mjs",
       "require": "./dist/shared/index.js"
+    },
+    "./provider": {
+      "types": "./dist/provider/index.d.ts",
+      "import": "./dist/provider/index.mjs",
+      "require": "./dist/provider/index.js"
     }
   },
   "scripts": {
@@ -59,14 +64,14 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "react-hook-form": "7.52.2",
-    "react-hook-form-mui": "7.4.1"
+    "react-hook-form-mui": "7.4.1",
+    "@emotion/react": ">=11.0.0",
+    "@emotion/styled": ">=11.0.0",
+    "@mui/material": ">=5.15.0",
+    "@mui/icons-material": ">=5.15.0"
   },
   "dependencies": {
     "@vntrx/spectra-render-core": "workspace:*",
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "^5.15.15",
-    "@mui/material": "^5.15.15",
     "dayjs": "1.11.13",
     "imask": "7.6.1",
     "jexl": "2.3.0",
