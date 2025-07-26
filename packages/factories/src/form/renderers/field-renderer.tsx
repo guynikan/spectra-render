@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { FormField } from '../components/form/form-field';
 import { MiddlewareFn } from '../middlewares/types';
 import { applyMiddlewares } from '../middlewares/apply';
 import { withCpfValidation } from '../middlewares/with-cpf-validation';
@@ -27,7 +26,7 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
   ComponentToRender,
   mergedProps,
 }) => {
-  const { externalContext = {} } = useFormFactory();
+  const { components = {}, externalContext = {} } = useFormFactory();
   const formContext = useFormContext();
   const formValues = formContext.watch();
   const [dynamicProps, setDynamicProps] = useState({});
@@ -63,9 +62,11 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
     },
   });
 
+  const FormFieldComponent = components.FormField?.render || (({ children }: { children: React.ReactNode }) => children);
+
   return (
-    <FormField key={componentKey} {...(schema['x-ui'] || {})}>
-      {ComponentToRender({ ...processedFieldProps, ...dynamicProps })}
-    </FormField>
+    <FormFieldComponent key={componentKey} {...(schema['x-ui'] || {})}>
+      <ComponentToRender {...processedFieldProps} {...dynamicProps} />
+    </FormFieldComponent>
   );
 };

@@ -21,14 +21,13 @@ export interface FactoryContext {
 }
 
 export function createComponentRenderer(
-  getFactoryContext: () => FactoryContext,
-  factoryType: 'form' | 'menu' = 'form'
+  getFactoryContext: () => FactoryContext
 ) {
   return function ComponentRenderer({ componentKey, schema, parentProps = {} }: ComponentRendererProps) {
     const { components, externalContext, state, middlewares, debug } = getFactoryContext();
     
-    // Get registry with correct factory type
-    const registry = getComponentRegistry(factoryType);
+    // Get unified registry without factory type distinction
+    const registry = getComponentRegistry();
 
     const { 'x-component': componentName, 'x-component-props': componentProps = {} } = schema;
     const isCustom = schema['x-custom'];

@@ -8,6 +8,9 @@ import { ContainerRenderer } from '../../form/renderers/container-renderer';
 import { ContentRenderer } from '../../form/renderers/content-renderer';
 import { ItemRenderer } from '../../menu/renderers/item-renderer';
 
+// Import default components
+import { FormField } from '../../form/components/form/form-field';
+
 // Use direct imports with proper error handling
 function getFormConfig() {
   try {
@@ -29,7 +32,7 @@ function getMenuConfig() {
   }
 }
 
-export type ComponentType = 'field' | 'container' | 'content' | 'addon' | 'menu-item';
+export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';
 
 export type ComponentConfig = {
   render: (props: any) => JSX.Element;
@@ -52,8 +55,11 @@ export function createComponentConfig(
   };
 }
 
+const FieldWrapperRenderer: React.ComponentType<{ children?: React.ReactNode }> = ({ children }) => React.createElement(React.Fragment, null, children);
+
 export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any>> = {
   field: FieldRenderer,
+  'field-wrapper': FieldWrapperRenderer,
   container: ContainerRenderer,
   content: ContentRenderer,
   addon: ({ ComponentToRender, mergedProps }) => ComponentToRender(mergedProps),
@@ -62,6 +68,7 @@ export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any
 
 export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
   field: { fullWidth: true },
+  'field-wrapper': {},
   container: {},
   content: {},
   addon: {},
@@ -69,6 +76,11 @@ export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
 };
 
 export const defaultComponentRegistry: Record<string, ComponentConfig> = {
+  FormField: createComponentConfig({
+    component: FormField,
+    type: 'field-wrapper',
+    displayName: 'FormField',
+  }),
 };
 
 const registryOverrides = new Map<string, Partial<ComponentConfig>>();
