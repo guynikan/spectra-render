@@ -18,6 +18,7 @@ export interface SpectraContextType {
   components: Record<string, ComponentConfig>;
   renderers: Record<ComponentType, React.ComponentType<any>>;
   debug: DebugConfig;
+  schema?: any; // Form schema for reactions and other uses
 }
 
 export const SpectraContext = createContext<SpectraContextType | null>(null); 

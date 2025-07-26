@@ -1,19 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Box,
-  IconButton,
-  Paper,
-  Tab,
-  Tabs,
-  Typography,
-  List,
-  ListItem,
-  ListItemText,
-} from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import { useDebug } from './debug-context';
 import { JSONTree } from 'react-json-tree';
 
@@ -41,43 +28,35 @@ const theme = {
 
 function LogItem({ log }: { log: any }) {
   return (
-    <ListItem
-      disableGutters
-      sx={{
-        mb: 2,
+    <div
+      style={{
+        marginBottom: '16px',
         backgroundColor: '#272822',
-        borderRadius: 2,
-        boxShadow: 2,
-        p: 2,
+        borderRadius: '8px',
+        padding: '16px',
         overflow: 'auto',
         maxWidth: '100%',
         boxSizing: 'border-box',
-        display: 'block',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
       }}
     >
-      <ListItemText
-        primary={
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography component="span" color="text.secondary">
-              [{new Date(log.timestamp).toLocaleTimeString()}]
-            </Typography>
-            <Typography component="span" color="primary.main">
-              {log.type} :
-            </Typography>
-            {log.componentKey && (
-              <Typography component="span" color="info.main">
-                {log.componentKey}
-              </Typography>
-            )}
-          </Box>
-        }
-        secondary={
-          <Box sx={{ mt: 1, overflow: 'auto', maxWidth: '100%' }}>
-            <JSONTree data={log.data} theme={theme} invertTheme={false} />
-          </Box>
-        }
-      />
-    </ListItem>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+        <span style={{ color: '#a59f85' }}>
+          [{new Date(log.timestamp).toLocaleTimeString()}]
+        </span>
+        <span style={{ color: '#66d9ef' }}>
+          {log.type} :
+        </span>
+        {log.componentKey && (
+          <span style={{ color: '#a6e22e' }}>
+            {log.componentKey}
+          </span>
+        )}
+      </div>
+      <div style={{ overflow: 'auto', maxWidth: '100%' }}>
+        <JSONTree data={log.data} theme={theme} invertTheme={false} />
+      </div>
+    </div>
   );
 }
 
@@ -86,11 +65,11 @@ function TimelineTab() {
   const { logs } = buffer.getLogs();
 
   return (
-    <List>
+    <div>
       {logs.map((log, index) => (
         <LogItem key={index} log={log} />
       ))}
-    </List>
+    </div>
   );
 }
 
@@ -100,11 +79,11 @@ function MiddlewareTab() {
   const middlewareLogs = logs.filter((log) => log.type === 'middleware');
 
   return (
-    <List>
+    <div>
       {middlewareLogs.map((log, index) => (
         <LogItem key={index} log={log} />
       ))}
-    </List>
+    </div>
   );
 }
 
@@ -116,49 +95,76 @@ function ReactionsTab() {
   const [declarativeOpen, setDeclarativeOpen] = useState(true);
 
   return (
-    <Box>
-      <Box
-        sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer', mb: 1 }}
+    <div>
+      <div
+        style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          cursor: 'pointer', 
+          marginBottom: '8px',
+          color: '#f5f4f1' 
+        }}
         onClick={() => setDefaultOpen((v) => !v)}
       >
-        <IconButton size="small" sx={{ color: '#f5f4f1' }}>
-          {defaultOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-        </IconButton>
-        <Typography variant="h6" sx={{ color: '#f5f4f1' }}>
-          Default Reactions
-        </Typography>
-      </Box>
+        <button
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#f5f4f1',
+            fontSize: '16px',
+            cursor: 'pointer',
+            padding: '4px',
+          }}
+        >
+          {defaultOpen ? '▼' : '▶'}
+        </button>
+        <h3 style={{ margin: 0, color: '#f5f4f1' }}>Default Reactions</h3>
+      </div>
       {defaultOpen && (
-        <List>
+        <div>
           {reactionLogs
             .filter((log) => log.data.type === 'default')
             .map((log, index) => (
               <LogItem key={index} log={log} />
             ))}
-        </List>
+        </div>
       )}
 
-      <Box
-        sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer', mt: 2, mb: 1 }}
+      <div
+        style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          cursor: 'pointer', 
+          marginTop: '16px',
+          marginBottom: '8px',
+          color: '#f5f4f1' 
+        }}
         onClick={() => setDeclarativeOpen((v) => !v)}
       >
-        <IconButton size="small" sx={{ color: '#f5f4f1' }}>
-          {declarativeOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-        </IconButton>
-        <Typography variant="h6" sx={{ color: '#f5f4f1' }}>
-          Declarative Reactions
-        </Typography>
-      </Box>
+        <button
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#f5f4f1',
+            fontSize: '16px',
+            cursor: 'pointer',
+            padding: '4px',
+          }}
+        >
+          {declarativeOpen ? '▼' : '▶'}
+        </button>
+        <h3 style={{ margin: 0, color: '#f5f4f1' }}>Declarative Reactions</h3>
+      </div>
       {declarativeOpen && (
-        <List>
+        <div>
           {reactionLogs
             .filter((log) => log.data.type === 'declarative')
             .map((log, index) => (
               <LogItem key={index} log={log} />
             ))}
-        </List>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -172,42 +178,77 @@ export function DebugPanel() {
   }
 
   return (
-    <Paper
-      sx={{
+    <div
+      style={{
         position: 'fixed',
-        bottom: 80,
-        right: 16,
-        width: isMinimized ? 'calc(100% - 20px)' : 600,
-        height: isMinimized ? 'calc(100% - 100px)' : 400,
+        bottom: '80px',
+        right: '16px',
+        width: isMinimized ? 'calc(100% - 20px)' : '600px',
+        height: isMinimized ? 'calc(100% - 100px)' : '400px',
         backgroundColor: '#272822',
         zIndex: 9999,
-        boxShadow: 3,
+        boxShadow: '0 4px 8px rgba(0,0,0,0.3)',
+        borderRadius: '8px',
+        overflow: 'hidden',
       }}
     >
-      <Box
-        sx={{
-          borderBottom: 1,
-          borderColor: 'divider',
+      <div
+        style={{
+          borderBottom: '1px solid #49483e',
           display: 'flex',
-          alignItems: 'space-between',
+          alignItems: 'center',
+          justifyContent: 'space-between',
           backgroundColor: '#272822',
+          padding: '8px',
         }}
       >
-        <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)}>
-          <Tab label="Timeline" value="timeline" sx={{ color: '#f5f4f1' }} />
-          <Tab label="Middleware" value="middleware" sx={{ color: '#f5f4f1' }} />
-          <Tab label="Reactions" value="reactions" sx={{ color: '#f5f4f1' }} />
-        </Tabs>
-        <IconButton onClick={() => setIsMinimized(!isMinimized)} sx={{ color: '#f5f4f1' }}>
-          {isMinimized ? <ExpandMoreIcon /> : <ExpandLessIcon />}
-        </IconButton>
-      </Box>
+        <div style={{ display: 'flex' }}>
+          {(['timeline', 'middleware', 'reactions'] as TabType[]).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              style={{
+                background: activeTab === tab ? '#49483e' : 'none',
+                border: 'none',
+                color: '#f5f4f1',
+                padding: '8px 16px',
+                cursor: 'pointer',
+                borderRadius: '4px',
+                marginRight: '4px',
+                textTransform: 'capitalize',
+              }}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => setIsMinimized(!isMinimized)}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#f5f4f1',
+            fontSize: '16px',
+            cursor: 'pointer',
+            padding: '4px',
+          }}
+        >
+          {isMinimized ? '▲' : '▼'}
+        </button>
+      </div>
 
-      <Box sx={{ p: 2, height: 'calc(100% - 48px)', overflow: 'auto', backgroundColor: '#484a41' }}>
+      <div 
+        style={{ 
+          padding: '16px', 
+          height: 'calc(100% - 48px)', 
+          overflow: 'auto', 
+          backgroundColor: '#484a41' 
+        }}
+      >
         {activeTab === 'timeline' && <TimelineTab />}
         {activeTab === 'middleware' && <MiddlewareTab />}
         {activeTab === 'reactions' && <ReactionsTab />}
-      </Box>
-    </Paper>
+      </div>
+    </div>
   );
 }

@@ -1,22 +1,17 @@
-import { Grid, GridProps } from '@mui/material';
-
-export interface FormSectionGroupContainerProps extends GridProps {
+export interface FormSectionGroupContainerProps {
   children?: React.ReactNode;
 }
 
 export function FormSectionGroupContainer({ children, ...props }: FormSectionGroupContainerProps) {
   return (
-    <Grid
-      item
-      xs={12}
-      data-component-name="FormSectionGroupContainer"
-      sx={{
+    <div
+      style={{
         paddingTop: '0px !important',
       }}
     >
-      <Grid container direction="column" mt={0} {...props}>
+      <div {...props}>
         {children}
-      </Grid>
-    </Grid>
+      </div>
+    </div>
   );
 }

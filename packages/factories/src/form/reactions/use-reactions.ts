@@ -16,12 +16,8 @@ interface UseReactionsProps {
 export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsProps) {
   const formValues = useWatch();
   const formContext = useFormContext();
-  const { } = useFormFactory();
+  const { schema: fullSchema } = useFormFactory();
   const debug = useDebug();
-  
-  // TODO: fullSchema should be passed as prop or accessed from form context
-  // For now, using the field schema as fallback
-  const fullSchema = schema;
 
   useEffect(() => {
     const ctx: RuntimeReactionContext = {

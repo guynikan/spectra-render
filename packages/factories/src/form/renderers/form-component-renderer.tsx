@@ -2,7 +2,8 @@
 
 import { useFormContext } from 'react-hook-form';
 import { useFormFactory } from '../../provider/hooks';
-import { useDebug } from '../../debug/debug-context';
+import { useDebugConfig } from '../../provider/hooks';
+import { useFormFactoryContext } from '../contexts/form-factory-context';
 import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
 import { MiddlewareFn } from '../middlewares/types';
 import { withCpfValidation } from '../middlewares/with-cpf-validation';
@@ -12,8 +13,13 @@ import { withOptions } from '../middlewares/with-options';
 
 export const FormComponentRenderer = createComponentRenderer(() => {
   const { watch } = useFormContext();
-  const debug = useDebug();
-  const { components } = useFormFactory();
+  const debug = useDebugConfig();
+  const { components: globalComponents, renderers: globalRenderers } = useFormFactory();
+  
+  // Get local overrides from FormFactoryContext
+  const localContext = useFormFactoryContext();
+  const { components: localComponents = {}, renderers: localRenderers = {}, externalContext = {} } = localContext;
+  
   const formState = watch();
 
   const fieldMiddlewares: MiddlewareFn[] = [
@@ -23,9 +29,14 @@ export const FormComponentRenderer = createComponentRenderer(() => {
     withOptions,
   ];
 
+  // Merge global and local configurations (local overrides global)
+  const mergedComponents = { ...globalComponents, ...localComponents };
+  const mergedRenderers = { ...globalRenderers, ...localRenderers };
+
   return {
-    components,
-    externalContext: {},
+    components: mergedComponents,
+    renderers: mergedRenderers,
+    externalContext,
     state: formState,
     middlewares: fieldMiddlewares,
     debug,

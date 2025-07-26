@@ -17,6 +17,7 @@ export interface SpectraProviderProps {
   components?: Record<string, ComponentConfig>;
   renderers?: Partial<Record<ComponentType, React.ComponentType<any>>>;
   debug?: DebugConfig;
+  schema?: any; // Form schema for reactions and context access
 }
 
 const defaultRenderers: Record<ComponentType, React.ComponentType<any>> = {
@@ -33,7 +34,7 @@ const defaultDebugConfig: DebugConfig = {
   logComponentResolution: false,
 };
 
-export function SpectraProvider({ children, components = {}, renderers = {}, debug = defaultDebugConfig }: SpectraProviderProps) {
+export function SpectraProvider({ children, components = {}, renderers = {}, debug = defaultDebugConfig, schema }: SpectraProviderProps) {
   const contextValue = useMemo<SpectraContextType>(() => {
     const mergedRenderers = { ...defaultRenderers, ...renderers };
     const mergedDebug = { ...defaultDebugConfig, ...debug };
@@ -42,8 +43,9 @@ export function SpectraProvider({ children, components = {}, renderers = {}, deb
       components,
       renderers: mergedRenderers,
       debug: mergedDebug,
+      schema,
     };
-  }, [components, renderers, debug]);
+  }, [components, renderers, debug, schema]);
 
   return (
     <SpectraContext.Provider value={contextValue}>

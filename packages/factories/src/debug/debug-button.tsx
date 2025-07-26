@@ -1,7 +1,5 @@
 'use client';
 
-import { IconButton, Tooltip } from '@mui/material';
-import { BugReport as BugReportIcon } from '@mui/icons-material';
 import { useDebug } from './debug-context';
 
 export function DebugButton() {
@@ -12,26 +10,29 @@ export function DebugButton() {
   }
 
   return (
-    <Tooltip title={isEnabled ? 'Desativar Debug' : 'Ativar Debug'}>
-      <IconButton
-        onClick={toggleDebug}
-        color={isEnabled ? 'primary' : 'default'}
-        sx={{
-          position: 'fixed',
-          bottom: 16,
-          left: 16,
-          zIndex: 9999,
-          backgroundColor: 'background.paper',
-          boxShadow: 3,
-          '&:hover': {
-            backgroundColor: 'action.hover',
-          },
-          width: 48,
-          height: 48,
-        }}
-      >
-        <BugReportIcon />
-      </IconButton>
-    </Tooltip>
+    <button
+      onClick={toggleDebug}
+      title={isEnabled ? 'Desativar Debug' : 'Ativar Debug'}
+      style={{
+        position: 'fixed',
+        bottom: '16px',
+        left: '16px',
+        zIndex: 9999,
+        backgroundColor: isEnabled ? '#1976d2' : '#ffffff',
+        color: isEnabled ? '#ffffff' : '#000000',
+        border: '1px solid #ccc',
+        borderRadius: '50%',
+        width: '48px',
+        height: '48px',
+        cursor: 'pointer',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '18px',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+      }}
+    >
+      🐛
+    </button>
   );
 }

@@ -1,15 +1,13 @@
-import { Grid, GridProps } from '@mui/material';
 import { ReactNode } from 'react';
 
-export interface FormFieldProps extends GridProps {
+export interface FormFieldProps {
   children: ReactNode;
-  grid?: Partial<GridProps>;
 }
 
-export function FormField({ children, grid = {}, ...props }: FormFieldProps) {
+export function FormField({ children, ...props }: FormFieldProps) {
   return (
-    <Grid item data-component-name="FormField" {...grid} {...props}>
+    <div data-component-name="FormField" {...props}>
       {children}
-    </Grid>
+    </div>
   );
 }

@@ -2,6 +2,9 @@
 export * from './factories';
 export * from './renderers';
 
+// Form contexts (local overrides)
+export * from './contexts';
+
 // Middlewares system
 export * from './middlewares';
 

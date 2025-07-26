@@ -14,6 +14,7 @@ export interface ComponentRendererProps {
 
 export interface FactoryContext {
   components: Record<string, any>;
+  renderers?: Partial<Record<string, React.ComponentType<any>>>;
   externalContext: Record<string, any>;
   state: any;
   middlewares: MiddlewareFn[];
@@ -24,11 +25,11 @@ export function createComponentRenderer(
   getFactoryContext: () => FactoryContext
 ) {
   return function ComponentRenderer({ componentKey, schema, parentProps = {} }: ComponentRendererProps) {
-    const { components, externalContext, state, middlewares, debug } = getFactoryContext();
+    const { components, renderers: localRenderers, externalContext, state, middlewares, debug } = getFactoryContext();
     
-    // Get unified registry and renderers
+    // Get unified registry and use provided renderers (already merged in form-component-renderer)
     const registry = getComponentRegistry(undefined, components);
-    const renderers = getRendererRegistry();
+    const renderers = localRenderers || getRendererRegistry();
 
     const { 'x-component': componentName, 'x-component-props': componentProps = {} } = schema;
     const isCustom = schema['x-custom'];

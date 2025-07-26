@@ -10,16 +10,21 @@ export const useSpectraContext = () => {
 };
 
 export const useFormFactory = () => {
-  const { components, renderers } = useSpectraContext();
-  return { components, renderers };
+  const { components, renderers, schema } = useSpectraContext();
+  return { components, renderers, schema };
 };
 
 export const useMenuFactory = () => {
-  const { components, renderers } = useSpectraContext();
-  return { components, renderers };
+  const { components, renderers, schema } = useSpectraContext();
+  return { components, renderers, schema };
 };
 
 export const useDebugConfig = () => {
   const { debug } = useSpectraContext();
   return debug;
+};
+
+export const useSchema = () => {
+  const { schema } = useSpectraContext();
+  return schema;
 }; 
