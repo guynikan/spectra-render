@@ -9,7 +9,7 @@ export default defineConfig({
     'provider/index': 'src/provider/index.ts',
   },
   format: ['cjs', 'esm'],
-  dts: false, // Temporarily disabled - will re-enable after migration
+  dts: false,
   splitting: false,
   sourcemap: true,
   clean: true,

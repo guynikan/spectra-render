@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { SpectraContext, SpectraContextType, ComponentConfig, ComponentType, DebugConfig } from './spectra-context';
+import React, { useMemo, useEffect } from 'react';
+import { SpectraContext, SpectraContextType, ComponentType, DebugConfig } from './spectra-context';
+import { ComponentConfig } from '@/shared';
 
 interface BaseRendererProps {
   children?: React.ReactNode;
@@ -35,16 +36,19 @@ const defaultDebugConfig: DebugConfig = {
 };
 
 export function SpectraProvider({ children, components = {}, renderers = {}, debug = defaultDebugConfig, schema }: SpectraProviderProps) {
+
   const contextValue = useMemo<SpectraContextType>(() => {
     const mergedRenderers = { ...defaultRenderers, ...renderers };
     const mergedDebug = { ...defaultDebugConfig, ...debug };
 
-    return {
+    const value = {
       components,
       renderers: mergedRenderers,
       debug: mergedDebug,
       schema,
     };
+
+    return value;
   }, [components, renderers, debug, schema]);
 
   return (

@@ -53,7 +53,7 @@
     }
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsc --emitDeclarationOnly && tsup",
     "dev": "tsup --watch",
     "test": "vitest",
     "lint": "eslint src --ext .ts,.tsx",

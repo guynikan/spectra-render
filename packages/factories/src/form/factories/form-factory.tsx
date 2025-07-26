@@ -2,19 +2,21 @@
 
 import { FormProvider } from 'react-hook-form';
 import { FormFactoryContext } from '../contexts/form-factory-context';
+import { DebugProvider } from '../../debug/debug-context';
 import { DebugPanel } from '../../debug/debug-panel';
 import { DebugButton } from '../../debug/debug-button';
 import { FormComponentRenderer } from '../renderers/form-component-renderer';
 import type { ComponentConfig } from '../../shared/registry/component-registry';
 import type { FormSchema } from '../schemas/form-schema.types';
 import { buildInitialValuesFromSchema } from '../../shared/utils/build-initial-values';
-import { useEffect, useContext } from 'react';
-import { SpectraContext } from '../../provider/spectra-context';
+import { useEffect } from 'react';
+// @ts-ignore - temporary until core is built
+import type { FormRendererType } from '@vntrx/spectra-render-core';
 
 export interface FormFactoryProps {
   schema: FormSchema;
   components?: Record<string, ComponentConfig>;
-  renderers?: Partial<Record<string, React.ComponentType<any>>>;
+  renderers?: Partial<Record<FormRendererType, React.ComponentType<any>>>;
   externalContext?: Record<string, any>;
   formContext: any;
   initialValues?: Record<string, any>;
@@ -37,15 +39,6 @@ export function FormFactory({
   initialValues
 }: FormFactoryProps) {
   
-  const context = useContext(SpectraContext);
-  
-  let debug = { enabled: false };
-  
-  if (context) {
-    debug = context.debug;
-  } else {
-    console.warn('FormFactory: SpectraContext not available, using defaults');
-  }
   
   useEffect(() => {
     if (initialValues !== undefined) {
@@ -67,14 +60,16 @@ export function FormFactory({
       {getOrderedProperties(schema.properties).map(([key, section]) => (
         <FormComponentRenderer key={key} componentKey={key} schema={section} />
       ))}
-      {debug.enabled && <DebugPanel />}
-      {debug.enabled && <DebugButton />}
+      <DebugPanel />
+      <DebugButton />
     </FormFactoryContext.Provider>
   );
 
   return (
-    <FormProvider {...formContext}>
-      {content}
-    </FormProvider>
+    <DebugProvider>
+      <FormProvider {...formContext}>
+        {content}
+      </FormProvider>
+    </DebugProvider>
   );
 } 

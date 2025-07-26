@@ -9,3 +9,13 @@ export * from './shared';
 
 // Debug system
 export * from './debug';
+
+// Provider system
+export {
+    SpectraProvider,
+    useFormFactory,
+    useMenuFactory,
+    useSpectraContext,
+    useSchema
+} from './provider';
+export type { SpectraProviderProps } from './provider';

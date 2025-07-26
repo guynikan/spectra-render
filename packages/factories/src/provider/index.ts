@@ -1,8 +1,7 @@
 export { SpectraProvider } from './spectra-provider';
-export { useFormFactory, useMenuFactory, useDebugConfig, useSpectraContext, useSchema } from './hooks';
+export { useFormFactory, useMenuFactory, useSpectraContext, useSchema } from './hooks';
 export type { 
   SpectraContextType,
-  ComponentConfig,
   ComponentType,
   DebugConfig
 } from './spectra-context';

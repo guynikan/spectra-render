@@ -2,7 +2,6 @@
 
 import { useFormContext } from 'react-hook-form';
 import { useFormFactory } from '../../provider/hooks';
-import { useDebugConfig } from '../../provider/hooks';
 import { useFormFactoryContext } from '../contexts/form-factory-context';
 import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
 import { MiddlewareFn } from '../middlewares/types';
@@ -10,10 +9,11 @@ import { withCpfValidation } from '../middlewares/with-cpf-validation';
 import { withRules } from '../middlewares/withRules';
 import { withDateRulesToProps } from '../middlewares/with-date-rules-to-props';
 import { withOptions } from '../middlewares/with-options';
+import { useDebug } from '../../debug/debug-context';
 
 export const FormComponentRenderer = createComponentRenderer(() => {
   const { watch } = useFormContext();
-  const debug = useDebugConfig();
+  const debug = useDebug();
   const { components: globalComponents, renderers: globalRenderers } = useFormFactory();
   
   // Get local overrides from FormFactoryContext
