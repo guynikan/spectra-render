@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { getComponentRegistry, defaultTypeRenderers, ComponentType } from '../registry/component-registry';
+import { getComponentRegistry, getRendererRegistry, ComponentType } from '../registry/component-registry';
 import { applyMiddlewares } from '../../form/middlewares/apply';
 import { MiddlewareFn } from '../../form/middlewares/types';
 import { UnknownComponent } from '../../form/components/unknown-component';
@@ -26,8 +26,9 @@ export function createComponentRenderer(
   return function ComponentRenderer({ componentKey, schema, parentProps = {} }: ComponentRendererProps) {
     const { components, externalContext, state, middlewares, debug } = getFactoryContext();
     
-    // Get unified registry without factory type distinction
-    const registry = getComponentRegistry();
+    // Get unified registry and renderers
+    const registry = getComponentRegistry(undefined, components);
+    const renderers = getRendererRegistry();
 
     const { 'x-component': componentName, 'x-component-props': componentProps = {} } = schema;
     const isCustom = schema['x-custom'];
@@ -59,7 +60,7 @@ export function createComponentRenderer(
       debug,
     });
 
-    const Renderer = config.renderer || (config.type && config.type in defaultTypeRenderers ? defaultTypeRenderers[config.type as ComponentType] : null);
+    const Renderer = config.renderer || (config.type ? renderers[config.type as ComponentType] : null);
 
     if (!Renderer) {
       console.error(`No renderer found for component ${componentName}`);

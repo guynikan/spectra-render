@@ -3,9 +3,11 @@
 
 import { MenuSchema } from '../schemas/menu-schema.types';
 import { MenuComponentRenderer } from '../renderers/menu-component-renderer';
+import { ComponentConfig } from '../../shared/registry/component-registry';
 
 interface MenuFactoryV2Props {
   schema: MenuSchema;
+  components?: Record<string, ComponentConfig>;
   externalContext?: Record<string, any>;
 }
 
@@ -17,7 +19,7 @@ function getOrderedProperties(properties: MenuSchema['properties']) {
   });
 }
 
-export function MenuFactoryV2({ schema, externalContext }: MenuFactoryV2Props) {
+export function MenuFactoryV2({ schema, components, externalContext }: MenuFactoryV2Props) {
   return (
     <>
       {getOrderedProperties(schema.properties).map(([key, section]) => (

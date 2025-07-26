@@ -1,6 +1,4 @@
 import React from 'react';
-// @ts-ignore - temporary until core is built
-import { getFormFactoryConfig, getMenuFactoryConfig, getDebugConfig } from '@vntrx/spectra-render-core';
 
 // Import renderers for defaultTypeRenderers
 import { FieldRenderer } from '../../form/renderers/field-renderer';
@@ -10,27 +8,6 @@ import { ItemRenderer } from '../../menu/renderers/item-renderer';
 
 // Import default components
 import { FormField } from '../../form/components/form/form-field';
-
-// Use direct imports with proper error handling
-function getFormConfig() {
-  try {
-    const config = getFormFactoryConfig();
-    return config;
-  } catch (error) {
-    console.warn('Could not load form factory config:', error);
-    return null;
-  }
-}
-
-function getMenuConfig() {
-  try {
-    const config = getMenuFactoryConfig();
-    return config;
-  } catch (error) {
-    console.warn('Could not load menu factory config:', error);
-    return null;
-  }
-}
 
 export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';
 
@@ -83,6 +60,35 @@ export const defaultComponentRegistry: Record<string, ComponentConfig> = {
   }),
 };
 
+/**
+ * Get unified renderer registry with hierarchical merging
+ * 
+ * Priority order: local > global > default
+ */
+export const getRendererRegistry = (
+  globalRenderers?: Record<ComponentType, React.ComponentType<any>>,
+  localRenderers?: Record<ComponentType, React.ComponentType<any>>
+): Record<ComponentType, React.ComponentType<any>> => {
+  // Start with built-in renderers
+  const merged = { ...defaultTypeRenderers };
+  
+  // Apply global renderers (from SpectraProvider)
+  if (globalRenderers) {
+    Object.keys(globalRenderers).forEach(type => {
+      merged[type as ComponentType] = globalRenderers[type as ComponentType];
+    });
+  }
+  
+  // Apply local renderers (maximum priority)
+  if (localRenderers) {
+    Object.keys(localRenderers).forEach(type => {
+      merged[type as ComponentType] = localRenderers[type as ComponentType];
+    });
+  }
+  
+  return merged;
+};
+
 const registryOverrides = new Map<string, Partial<ComponentConfig>>();
 
 export const registerComponent = (name: string, config: Partial<ComponentConfig>) => {
@@ -93,31 +99,39 @@ export const registerComponent = (name: string, config: Partial<ComponentConfig>
 };
 
 /**
- * Get component registry with global configuration merging
+ * Get unified component registry
  * 
- * Priority order:
- * 1. defaultComponentRegistry (built-in spectra)
- * 2. globalConfig.components (client configuration via SpectraConfig)
- * 3. registryOverrides (overrides via registerComponent)
+ * Priority order: local > global > default
+ * Components come from SpectraProvider context, not factory-specific configs
  */
-export const getComponentRegistry = (factoryType: 'form' | 'menu' = 'form'): Record<string, ComponentConfig> => {
-  const factoryConfig = factoryType === 'menu' ? getMenuConfig() : getFormConfig();
-  const debugConfig = getDebugConfig();
-  
+export const getComponentRegistry = (
+  globalComponents?: Record<string, ComponentConfig>,
+  localComponents?: Record<string, ComponentConfig>
+): Record<string, ComponentConfig> => {
   // Start with built-in components
   const merged: Record<string, ComponentConfig> = { ...defaultComponentRegistry };
   
-  // Allow full injection of new components via SpectraConfig
-  if (factoryConfig?.components) {
-    Object.keys(factoryConfig.components).forEach(componentName => {
-      const component = factoryConfig.components![componentName];
+  // Apply global components (from SpectraProvider)
+  if (globalComponents) {
+    Object.keys(globalComponents).forEach(componentName => {
+      const component = globalComponents[componentName];
       if (component) {
         merged[componentName] = component;
       }
     });
   }
 
-  // Apply local overrides 
+  // Apply local components (maximum priority)
+  if (localComponents) {
+    Object.keys(localComponents).forEach(componentName => {
+      const component = localComponents[componentName];
+      if (component) {
+        merged[componentName] = component;
+      }
+    });
+  }
+
+  // Apply registry overrides
   for (const [name, override] of Array.from(registryOverrides.entries())) {
     merged[name] = {
       ...merged[name],
@@ -130,32 +144,32 @@ export const getComponentRegistry = (factoryType: 'form' | 'menu' = 'form'): Rec
 
 /**
  * Get effective component configuration
- * Includes fallback logic and debug
+ * Includes fallback logic
  */
 export const getComponentConfig = (
   componentName: string,
-  localComponents?: Record<string, ComponentConfig>
+  globalComponents?: Record<string, ComponentConfig>,
+  localComponents?: Record<string, ComponentConfig>,
+  debugEnabled?: boolean
 ): ComponentConfig | null => {
-  const debugConfig = getDebugConfig();
-  
-  // 4. Local components have maximum priority
+  // Local components have maximum priority
   if (localComponents?.[componentName]) {
-    if (debugConfig.logComponentResolution) {
+    if (debugEnabled) {
       console.log(`Component resolved from local: ${componentName}`);
     }
     return localComponents[componentName];
   }
 
-  const globalRegistry = getComponentRegistry();
+  const globalRegistry = getComponentRegistry(globalComponents, localComponents);
   
   if (globalRegistry[componentName]) {
-    if (debugConfig.logComponentResolution) {
+    if (debugEnabled) {
       console.log(`Component resolved from registry: ${componentName}`);
     }
     return globalRegistry[componentName];
   }
 
-  if (debugConfig.logComponentResolution) {
+  if (debugEnabled) {
     console.warn(`Component not found: ${componentName}`);
   }
   
