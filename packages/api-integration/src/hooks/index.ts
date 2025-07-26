@@ -10,7 +10,7 @@ import {
   SchemaConfig,
   SchemaByContextParams
 } from '../types';
-import { getSpectraConfig } from '@vntrx/spectra-render-core';
+// import { getSpectraConfig } from '@vntrx/spectra-render-core'; // TODO: Phase 6 - Replace with context-based config
 import { fetchSegmentsAvailable, fetchSchemaByContext } from '../services';
 
 /**
@@ -22,8 +22,11 @@ import { fetchSegmentsAvailable, fetchSchemaByContext } from '../services';
 export function useAvailableSegments(
   segmentValues: UserSegmentValues | null,
 ): UseAvailableSegmentsReturn {
-  const config = getSpectraConfig();
-  const { baseUrl, defaultTenant, cache } = config.api || {};
+  // const config = getSpectraConfig(); // TODO: Phase 6 - Replace with context-based config
+  // const { baseUrl, defaultTenant, cache } = config.api || {};
+  const baseUrl = null; // TODO: Phase 6 - Get from context
+  const defaultTenant = null; // TODO: Phase 6 - Get from context
+  const cache = { staleTime: 5000, retry: 3, retryDelay: 1000 }; // TODO: Phase 6 - Get from context
   
   if (!baseUrl) {
     throw new Error('baseUrl is required in the API configuration');
@@ -140,8 +143,10 @@ export function useAvailableSegments(
 export function useSchemaByContext(
   params: SchemaByContextParams | null,
 ): UseSchemaByContextReturn {
-  const config = getSpectraConfig();
-  const { baseUrl, cache } = config.api || {};
+  // const config = getSpectraConfig(); // TODO: Phase 6 - Replace with context-based config
+  // const { baseUrl, cache } = config.api || {};
+  const baseUrl = null; // TODO: Phase 6 - Get from context
+  const cache = { staleTime: 5000, retry: 3, retryDelay: 1000 }; // TODO: Phase 6 - Get from context
   
   if (!baseUrl) {
     throw new Error('baseUrl is required in the API configuration');

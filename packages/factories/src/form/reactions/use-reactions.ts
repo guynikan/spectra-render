@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useWatch, useFormContext } from 'react-hook-form';
 import jexl from 'jexl';
 import { runDefaultReactions } from './default/index';
-import { useFormFactory } from '../contexts/form-factory-context';
+import { useFormFactory } from '../../provider/hooks';
 import { RuntimeReactionContext } from './types';
 import { useDebug } from '../../debug/debug-context';
 import { cleanJexlExpression } from '../utils/expression-cleaner';
@@ -16,8 +16,12 @@ interface UseReactionsProps {
 export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsProps) {
   const formValues = useWatch();
   const formContext = useFormContext();
-  const { schema: fullSchema } = useFormFactory();
+  const { } = useFormFactory();
   const debug = useDebug();
+  
+  // TODO: fullSchema should be passed as prop or accessed from form context
+  // For now, using the field schema as fallback
+  const fullSchema = schema;
 
   useEffect(() => {
     const ctx: RuntimeReactionContext = {

@@ -32,11 +32,9 @@ export function createComponentConfig(
   };
 }
 
-const FieldWrapperRenderer: React.ComponentType<{ children?: React.ReactNode }> = ({ children }) => React.createElement(React.Fragment, null, children);
-
 export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any>> = {
   field: FieldRenderer,
-  'field-wrapper': FieldWrapperRenderer,
+  'field-wrapper': ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children),
   container: ContainerRenderer,
   content: ContentRenderer,
   addon: ({ ComponentToRender, mergedProps }) => ComponentToRender(mergedProps),
