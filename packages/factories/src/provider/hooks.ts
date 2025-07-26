@@ -19,7 +19,7 @@ export const useMenuFactory = () => {
   return { components, renderers };
 };
 
-export const useDebug = () => {
+export const useDebugConfig = () => {
   const { debug } = useSpectraContext();
   return debug;
 }; 

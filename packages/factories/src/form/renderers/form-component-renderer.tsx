@@ -1,7 +1,7 @@
 'use client';
 
 import { useFormContext } from 'react-hook-form';
-import { useFormFactory } from '../contexts/form-factory-context';
+import { useFormFactory } from '../../provider/hooks';
 import { useDebug } from '../../debug/debug-context';
 import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
 import { MiddlewareFn } from '../middlewares/types';
@@ -13,7 +13,7 @@ import { withOptions } from '../middlewares/with-options';
 export const FormComponentRenderer = createComponentRenderer(() => {
   const { watch } = useFormContext();
   const debug = useDebug();
-  const { components = {}, externalContext = {} } = useFormFactory();
+  const { components } = useFormFactory();
   const formState = watch();
 
   const fieldMiddlewares: MiddlewareFn[] = [
@@ -25,9 +25,9 @@ export const FormComponentRenderer = createComponentRenderer(() => {
 
   return {
     components,
-    externalContext,
+    externalContext: {},
     state: formState,
     middlewares: fieldMiddlewares,
     debug,
   };
-}, 'form'); 
+}); 
