@@ -9,9 +9,16 @@ export function DebugButton() {
     return null;
   }
 
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleDebug();
+  };
+
   return (
     <button
-      onClick={toggleDebug}
+      type="button"
+      onClick={handleClick}
       title={isEnabled ? 'Desativar Debug' : 'Ativar Debug'}
       style={{
         position: 'fixed',

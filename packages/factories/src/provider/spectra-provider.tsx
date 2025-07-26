@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect } from 'react';
 import { SpectraContext, SpectraContextType, ComponentType, DebugConfig } from './spectra-context';
-import { ComponentConfig } from '@/shared';
+import { ComponentConfig } from '../shared/registry/component-registry';
 
 interface BaseRendererProps {
   children?: React.ReactNode;

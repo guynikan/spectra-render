@@ -1,4 +1,4 @@
-import { ComponentConfig } from '@/shared';
+import { ComponentConfig } from '../shared/registry/component-registry';
 import React, { createContext } from 'react';
 
 export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';

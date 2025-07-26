@@ -1,17 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
     "rootDir": "./src",
-    "composite": true,
+    "outDir": "./dist",
+    "allowImportingTsExtensions": false,
+    "noEmit": false,
     "paths": {
-      "@/*": ["./src/*"],
-      "@/form/*": ["./src/form/*"],
-      "@/menu/*": ["./src/menu/*"],
-      "@/dashboard/*": ["./src/dashboard/*"],
-      "@/shared/*": ["./src/shared/*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/types/**/*.d.ts"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.*", "**/*.spec.*"]
 } 
