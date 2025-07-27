@@ -51,7 +51,7 @@ export { useReactions } from './form/reactions/use-reactions';
 // =============================================================================
 // MENU FACTORY SYSTEM
 // =============================================================================
-export { MenuFactoryV2 as MenuFactory } from './menu/factories/menu-factory-v2';
+export { MenuFactory } from './menu/factories/menu-factory';
 export type { MenuSchema } from './menu/schemas/menu-schema.types';
 export { ItemRenderer } from './menu/renderers/item-renderer';
 export { MenuComponentRenderer } from './menu/renderers/menu-component-renderer';
