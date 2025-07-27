@@ -1,7 +1,6 @@
 import { ComponentConfig } from '../shared/registry/component-registry';
+import { ComponentType } from '../shared/registry/renderer-registry';
 import React, { createContext } from 'react';
-
-export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';
 
 export interface DebugConfig {
   enabled: boolean;

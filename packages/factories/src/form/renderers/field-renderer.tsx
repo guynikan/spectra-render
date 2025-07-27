@@ -27,7 +27,7 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
   ComponentToRender,
   mergedProps,
 }) => {
-  const { externalContext = {} } = useSpectra();
+  const { components, externalContext = {} } = useSpectra();
   const formContext = useFormContext();
   const formValues = formContext.watch();
   const [dynamicProps, setDynamicProps] = useState({});
@@ -63,9 +63,12 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
     },
   });
 
+  // Use FormField from component registry if available, fallback to default
+  const FormFieldComponent = (components?.FormField as any)?.render || FormField;
+
   return (
-    <FormField key={componentKey} {...(schema['x-ui'] || {})}>
+    <FormFieldComponent key={componentKey} {...(schema['x-ui'] || {})}>
       <ComponentToRender {...processedFieldProps} {...dynamicProps} />
-    </FormField>
+    </FormFieldComponent>
   );
 };

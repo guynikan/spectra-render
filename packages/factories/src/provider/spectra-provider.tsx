@@ -1,17 +1,7 @@
 import React, { useMemo, useContext } from 'react';
-import { SpectraContext, SpectraContextType, ComponentType, DebugConfig } from './spectra-context';
+import { SpectraContext, SpectraContextType, DebugConfig } from './spectra-context';
 import { ComponentConfig } from '../shared/registry/component-registry';
-
-interface BaseRendererProps {
-  children?: React.ReactNode;
-}
-
-interface AddonRendererProps {
-  ComponentToRender: React.ComponentType<any>;
-  [key: string]: any;
-}
-
-type RendererComponent<T = BaseRendererProps> = React.ComponentType<T>;
+import { ComponentType, getRendererRegistry } from '../shared/registry/renderer-registry';
 
 export interface SpectraProviderProps {
   children: React.ReactNode;
@@ -21,15 +11,6 @@ export interface SpectraProviderProps {
   schema?: any; // Form schema for reactions and context access
   externalContext?: Record<string, any>; // Global external context
 }
-
-const defaultRenderers: Record<ComponentType, React.ComponentType<any>> = {
-  field: ({ children }: BaseRendererProps) => <>{children}</>,
-  'field-wrapper': ({ children }: BaseRendererProps) => <>{children}</>,
-  container: ({ children }: BaseRendererProps) => <>{children}</>,
-  content: ({ children }: BaseRendererProps) => <>{children}</>,
-  addon: ({ ComponentToRender, ...props }: AddonRendererProps) => <ComponentToRender {...props} />,
-  'menu-item': ({ children }: BaseRendererProps) => <>{children}</>,
-};
 
 const defaultDebugConfig: DebugConfig = {
   enabled: false,
@@ -45,22 +26,26 @@ export function SpectraProvider({
   externalContext = {}
 }: SpectraProviderProps) {
 
+  // Check if we're nested inside another SpectraProvider (Material-UI pattern)
   const parentContext = useContext(SpectraContext);
 
   const contextValue = useMemo<SpectraContextType>(() => {
     // If we have a parent context, merge with it (hierarchical override)
     if (parentContext) {
+      // Use renderer registry for hierarchical merging
+      const mergedRenderers = getRendererRegistry(parentContext.renderers, renderers);
+      
       return {
         components: { ...parentContext.components, ...components },
-        renderers: { ...parentContext.renderers, ...renderers } as Record<ComponentType, React.ComponentType<any>>,
+        renderers: mergedRenderers,
         debug: { ...parentContext.debug, ...debug },
         schema: schema || parentContext.schema,
         externalContext: { ...parentContext.externalContext, ...externalContext },
       };
     }
 
-    // If we're the root provider, use defaults
-    const mergedRenderers = { ...defaultRenderers, ...renderers };
+    // If we're the root provider, use renderer registry with defaults
+    const mergedRenderers = getRendererRegistry(undefined, renderers);
     const mergedDebug = { ...defaultDebugConfig, ...debug };
 
     return {

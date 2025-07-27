@@ -10,7 +10,7 @@ import type { ComponentConfig } from '../../shared/registry/component-registry';
 import type { FormSchema } from '../schemas/form-schema.types';
 import { buildInitialValuesFromSchema } from '../../shared/utils/build-initial-values';
 import { useEffect } from 'react';
-import type { ComponentType } from '../../provider/spectra-context';
+import type { ComponentType } from '../../shared/registry/renderer-registry';
 
 export interface FormFactoryProps {
   schema: FormSchema;

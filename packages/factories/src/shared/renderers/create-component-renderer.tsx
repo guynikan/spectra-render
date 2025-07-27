@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { getComponentRegistry, getRendererRegistry, ComponentType } from '../registry/component-registry';
+import { getComponentRegistry } from '../registry/component-registry';
+import { getRendererForType, ComponentType } from '../registry/renderer-registry';
 import { applyMiddlewares } from '../../form/middlewares/apply';
 import { MiddlewareFn } from '../../form/middlewares/types';
 import { UnknownComponent } from '../../form/components/unknown-component';
@@ -27,9 +28,8 @@ export function createComponentRenderer(
   return function ComponentRenderer({ componentKey, schema, parentProps = {} }: ComponentRendererProps) {
     const { components, renderers: localRenderers, externalContext, state, middlewares, debug } = getFactoryContext();
     
-    // Get unified registry and use provided renderers (already merged in form-component-renderer)
+    // Get unified registry
     const registry = getComponentRegistry(undefined, components);
-    const renderers = localRenderers || getRendererRegistry();
 
     const { 'x-component': componentName, 'x-component-props': componentProps = {} } = schema;
     const isCustom = schema['x-custom'];
@@ -61,7 +61,11 @@ export function createComponentRenderer(
       debug,
     });
 
-    const Renderer = (config.type ? renderers[config.type as ComponentType] : null) || config.renderer;
+    // Use centralized renderer registry with hierarchical resolution
+    const Renderer = config.renderer || (config.type 
+      ? getRendererForType(config.type as ComponentType, undefined, localRenderers, debug?.enabled)
+      : null
+    );
 
     if (!Renderer) {
       console.error(`No renderer found for component ${componentName}`);

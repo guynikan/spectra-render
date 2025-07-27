@@ -15,9 +15,9 @@ export {
 export type { SpectraProviderProps } from './provider/spectra-provider';
 export type { 
   SpectraContextType,
-  ComponentType,
   DebugConfig
 } from './provider/spectra-context';
+export type { ComponentType } from './shared/registry/renderer-registry';
 
 // =============================================================================
 // FORM FACTORY SYSTEM
@@ -72,9 +72,18 @@ export {
 export { createComponentRenderer } from './shared/renderers/create-component-renderer';
 export { 
   getComponentRegistry,
-  createComponentConfig 
+  createComponentConfig
 } from './shared/registry/component-registry';
 export type { ComponentConfig } from './shared/registry/component-registry';
+
+// Renderer registry functions
+export {
+  getRendererRegistry,
+  getRendererForType,
+  registerRenderer,
+  getRendererByType,
+  defaultTypeRenderers
+} from './shared/registry/renderer-registry';
 
 // =============================================================================
 // ADVANCED EXPORTS

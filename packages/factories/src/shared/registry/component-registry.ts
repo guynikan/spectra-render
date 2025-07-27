@@ -1,15 +1,8 @@
 import React from 'react';
 
-// Import renderers for defaultTypeRenderers
-import { FieldRenderer } from '../../form/renderers/field-renderer';
-import { ContainerRenderer } from '../../form/renderers/container-renderer'; 
-import { ContentRenderer } from '../../form/renderers/content-renderer';
-import { ItemRenderer } from '../../menu/renderers/item-renderer';
-
 // Import default components
 import { FormField } from '../../form/components/form/form-field';
-
-export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';
+import { ComponentType } from './renderer-registry';
 
 export type ComponentConfig = {
   render: (props: any) => JSX.Element;
@@ -26,20 +19,11 @@ export function createComponentConfig(
   return {
     render: (props: any) => React.createElement(component, props),
     ...rest,
-    renderer: config.renderer || (config.type ? defaultTypeRenderers[config.type] : undefined),
+    renderer: config.renderer,
     defaultProps:
       config.defaultProps || defaultTypeProps[config.type as keyof typeof defaultTypeProps],
   };
 }
-
-export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any>> = {
-  field: FieldRenderer,
-  'field-wrapper': ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children),
-  container: ContainerRenderer,
-  content: ContentRenderer,
-  addon: ({ ComponentToRender, mergedProps }) => ComponentToRender(mergedProps),
-  'menu-item': ItemRenderer,
-};
 
 export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
   field: { fullWidth: true },
@@ -56,35 +40,6 @@ export const defaultComponentRegistry: Record<string, ComponentConfig> = {
     type: 'field-wrapper',
     displayName: 'FormField',
   }),
-};
-
-/**
- * Get unified renderer registry with hierarchical merging
- * 
- * Priority order: local > global > default
- */
-export const getRendererRegistry = (
-  globalRenderers?: Record<ComponentType, React.ComponentType<any>>,
-  localRenderers?: Record<ComponentType, React.ComponentType<any>>
-): Record<ComponentType, React.ComponentType<any>> => {
-  // Start with built-in renderers
-  const merged = { ...defaultTypeRenderers };
-  
-  // Apply global renderers (from SpectraProvider)
-  if (globalRenderers) {
-    Object.keys(globalRenderers).forEach(type => {
-      merged[type as ComponentType] = globalRenderers[type as ComponentType];
-    });
-  }
-  
-  // Apply local renderers (maximum priority)
-  if (localRenderers) {
-    Object.keys(localRenderers).forEach(type => {
-      merged[type as ComponentType] = localRenderers[type as ComponentType];
-    });
-  }
-  
-  return merged;
 };
 
 const registryOverrides = new Map<string, Partial<ComponentConfig>>();
