@@ -1,8 +1,7 @@
 'use client';
 
 import { useFormContext } from 'react-hook-form';
-import { useFormFactory } from '../../provider/hooks';
-import { useFormFactoryContext } from '../contexts/form-factory-context';
+import { useSpectra } from '../../provider/hooks';
 import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
 import { MiddlewareFn } from '../middlewares/types';
 import { withCpfValidation } from '../middlewares/with-cpf-validation';
@@ -14,11 +13,8 @@ import { useDebug } from '../../debug/debug-context';
 export const FormComponentRenderer = createComponentRenderer(() => {
   const { watch } = useFormContext();
   const debug = useDebug();
-  const { components: globalComponents, renderers: globalRenderers } = useFormFactory();
   
-  // Get local overrides from FormFactoryContext
-  const localContext = useFormFactoryContext();
-  const { components: localComponents = {}, renderers: localRenderers = {}, externalContext = {} } = localContext;
+  const { components, renderers, externalContext = {} } = useSpectra();
   
   const formState = watch();
 
@@ -29,13 +25,9 @@ export const FormComponentRenderer = createComponentRenderer(() => {
     withOptions,
   ];
 
-  // Merge global and local configurations (local overrides global)
-  const mergedComponents = { ...globalComponents, ...localComponents };
-  const mergedRenderers = { ...globalRenderers, ...localRenderers };
-
   return {
-    components: mergedComponents,
-    renderers: mergedRenderers,
+    components,
+    renderers,
     externalContext,
     state: formState,
     middlewares: fieldMiddlewares,

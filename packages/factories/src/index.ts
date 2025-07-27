@@ -5,14 +5,12 @@
  */
 
 // =============================================================================
-// PROVIDER SYSTEM (Main Context & Hooks - Single Source of Truth)
+// PROVIDER SYSTEM (Single Source of Truth)
 // =============================================================================
 export { SpectraProvider } from './provider/spectra-provider';
 export { 
-  useFormFactory, 
-  useMenuFactory, 
-  useSpectraContext, 
-  useSchema 
+  useSpectra,           // Main hook for context (global + local merged)
+  useSpectraContext,    // Low-level context access
 } from './provider/hooks';
 export type { SpectraProviderProps } from './provider/spectra-provider';
 export type { 
@@ -47,6 +45,9 @@ export {
 } from './form/middlewares';
 export type { MiddlewareFn } from './form/middlewares';
 
+// Form reactions
+export { useReactions } from './form/reactions/use-reactions';
+
 // =============================================================================
 // MENU FACTORY SYSTEM
 // =============================================================================
@@ -76,14 +77,8 @@ export {
 export type { ComponentConfig } from './shared/registry/component-registry';
 
 // =============================================================================
-// INTERNAL/ADVANCED EXPORTS (for advanced usage)
+// ADVANCED EXPORTS
 // =============================================================================
-export { 
-  FormFactoryContext, 
-  useFormFactoryContext 
-} from './form/contexts';
-
-// Advanced form features
 export {
   createMiddleware,
   getMiddlewareRegistry,

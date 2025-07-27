@@ -61,7 +61,7 @@ export function createComponentRenderer(
       debug,
     });
 
-    const Renderer = config.renderer || (config.type ? renderers[config.type as ComponentType] : null);
+    const Renderer = (config.type ? renderers[config.type as ComponentType] : null) || config.renderer;
 
     if (!Renderer) {
       console.error(`No renderer found for component ${componentName}`);

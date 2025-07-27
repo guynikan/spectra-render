@@ -1,22 +1,21 @@
 'use client';
 
 import { FormProvider } from 'react-hook-form';
-import { FormFactoryContext } from '../contexts/form-factory-context';
 import { DebugProvider } from '../../debug/debug-context';
 import { DebugPanel } from '../../debug/debug-panel';
 import { DebugButton } from '../../debug/debug-button';
 import { FormComponentRenderer } from '../renderers/form-component-renderer';
+import { SpectraProvider } from '../../provider/spectra-provider';
 import type { ComponentConfig } from '../../shared/registry/component-registry';
 import type { FormSchema } from '../schemas/form-schema.types';
 import { buildInitialValuesFromSchema } from '../../shared/utils/build-initial-values';
 import { useEffect } from 'react';
-// @ts-ignore - temporary until core is built
-import type { FormRendererType } from '@vntrx/spectra-render-core';
+import type { ComponentType } from '../../provider/spectra-context';
 
 export interface FormFactoryProps {
   schema: FormSchema;
   components?: Record<string, ComponentConfig>;
-  renderers?: Partial<Record<FormRendererType, React.ComponentType<any>>>;
+  renderers?: Partial<Record<ComponentType, React.ComponentType<any>>>;
   externalContext?: Record<string, any>;
   formContext: any;
   initialValues?: Record<string, any>;
@@ -39,7 +38,6 @@ export function FormFactory({
   initialValues
 }: FormFactoryProps) {
   
-  
   useEffect(() => {
     if (initialValues !== undefined) {
       const defaultValues = {
@@ -51,18 +49,18 @@ export function FormFactory({
   }, [formContext, initialValues, schema]);
 
   const content = (
-    <FormFactoryContext.Provider value={{ 
-      schema, 
-      components, 
-      renderers,
-      externalContext,
-    }}>
+    <SpectraProvider 
+      components={components}
+      renderers={renderers}
+      schema={schema}
+      externalContext={externalContext}
+    >
       {getOrderedProperties(schema.properties).map(([key, section]) => (
         <FormComponentRenderer key={key} componentKey={key} schema={section} />
       ))}
       <DebugPanel />
       <DebugButton />
-    </FormFactoryContext.Provider>
+    </SpectraProvider>
   );
 
   return (

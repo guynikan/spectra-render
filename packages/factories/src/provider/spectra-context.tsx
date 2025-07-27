@@ -13,6 +13,7 @@ export interface SpectraContextType {
   renderers: Record<ComponentType, React.ComponentType<any>>;
   debug: DebugConfig;
   schema?: any; // Form schema for reactions and other uses
+  externalContext?: Record<string, any>; // External context
 }
 
 export const SpectraContext = createContext<SpectraContextType | null>(null); 

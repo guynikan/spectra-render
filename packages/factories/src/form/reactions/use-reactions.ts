@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useWatch, useFormContext } from 'react-hook-form';
 import jexl from 'jexl';
 import { runDefaultReactions } from './default/index';
-import { useFormFactory } from '../../provider/hooks';
+import { useSpectra } from '../../provider/hooks';
 import { RuntimeReactionContext } from './types';
 import { useDebug } from '../../debug/debug-context';
 import { cleanJexlExpression } from '../utils/expression-cleaner';
@@ -16,7 +16,7 @@ interface UseReactionsProps {
 export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsProps) {
   const formValues = useWatch();
   const formContext = useFormContext();
-  const { schema: fullSchema } = useFormFactory();
+  const { schema: fullSchema } = useSpectra();
   const debug = useDebug();
 
   useEffect(() => {
@@ -29,10 +29,10 @@ export function useReactions({ fieldKey, schema, setFieldProps }: UseReactionsPr
       debug,
     };
 
-    // Executa reações padrão (imperativas)
+    // Execute default reactions (imperative)
     runDefaultReactions(ctx);
 
-    // Executa x-reactions declarativas (via JEXL)
+    // Execute declarative reactions (via JEXL)
     const reactions = schema['x-reactions'];
     if (reactions && typeof reactions === 'object') {
       const dynamicProps: Record<string, any> = {};

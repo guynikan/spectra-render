@@ -8,10 +8,11 @@ import { withRules } from '../middlewares/withRules';
 import { withDateRulesToProps } from '../middlewares/with-date-rules-to-props';
 import { withOptions } from '../middlewares/with-options';
 import { useReactions } from '../reactions/use-reactions';
-import { useFormFactory } from '../../provider/hooks';
+import { useSpectra } from '../../provider/hooks';
 import { useDebug } from '../../debug/debug-context';
 import { withPhoneValidation } from '../middlewares/with-phone-validation';
 import { useFormContext } from 'react-hook-form';
+import { FormField } from '../components/form/form-field';
 
 interface FieldRendererProps {
   componentKey: string;
@@ -26,8 +27,7 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
   ComponentToRender,
   mergedProps,
 }) => {
-  const { components } = useFormFactory();
-  const externalContext = {};
+  const { externalContext = {} } = useSpectra();
   const formContext = useFormContext();
   const formValues = formContext.watch();
   const [dynamicProps, setDynamicProps] = useState({});
@@ -63,11 +63,9 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
     },
   });
 
-  const FormFieldComponent = (components.FormField as any)?.render || (({ children }: { children: React.ReactNode }) => children);
-
   return (
-    <FormFieldComponent key={componentKey} {...(schema['x-ui'] || {})}>
+    <FormField key={componentKey} {...(schema['x-ui'] || {})}>
       <ComponentToRender {...processedFieldProps} {...dynamicProps} />
-    </FormFieldComponent>
+    </FormField>
   );
 };

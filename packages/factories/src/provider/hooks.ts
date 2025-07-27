@@ -11,17 +11,7 @@ export const useSpectraContext = () => {
   return context;
 };
 
-export const useFormFactory = () => {
-  const { components, renderers, schema } = useSpectraContext();
-  return { components, renderers, schema };
+export const useSpectra = () => {
+  const { components, renderers, debug, schema, externalContext = {} } = useSpectraContext();
+  return { components, renderers, debug, schema, externalContext };
 };
-
-export const useMenuFactory = () => {
-  const { components, renderers, schema } = useSpectraContext();
-  return { components, renderers, schema };
-};
-
-export const useSchema = () => {
-  const { schema } = useSpectraContext();
-  return schema;
-}; 
