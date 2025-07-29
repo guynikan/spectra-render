@@ -37,14 +37,8 @@ jobs:
         id: changesets
         uses: changesets/action@v1
         with:
-          # Comando para fazer versioning
-          version: pnpm version-packages
-          # Comando para publicar apenas factories
+          # This expects you to have a script called release which does a build and a publish
           publish: pnpm release:factories
-          # Título do PR de release
-          title: "ci: release packages"
-          # Commit da release
-          commit: "ci: release packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
