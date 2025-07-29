@@ -1,6 +1,6 @@
 {
   "name": "@vntrx/spectra-render-factories",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "Reusable factory components for forms, menus, and more",
   "keywords": [
     "react",
