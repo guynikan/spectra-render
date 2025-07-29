@@ -1,10 +1,5 @@
 # @spectra-render/factories
 
-## 1.0.0
+## Coming Soon
 
-### Patch Changes
-
-- Initial release of @spectra/factories (Form and Menu) and @spectra/core-integration (Spectra config and component registry)
-
-- Updated dependencies
-  - @spectra-render/core@1.0.0
+Initial release coming with v1.0.0.

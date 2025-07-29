@@ -1,1 +1,1 @@
-export * from './menu-factory-v2'; 
+export * from './menu-factory';
