@@ -50,7 +50,7 @@ jobs:
           NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate Rich Release Notes
-        if: steps.changesets.outputs.hasChangesets == 'true'
+        if: steps.changesets.outputs.published == 'true'
         run: node scripts/generate-release-notes.js
 
       - name: Create GitHub Release with Rich Notes
