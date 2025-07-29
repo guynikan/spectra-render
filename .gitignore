@@ -5,6 +5,7 @@ node_modules/
 
 # Build outputs
 dist/
+RELEASE_NOTES.md
 build/
 .next/
 .turbo/
@@ -55,7 +56,8 @@ pids/
 # Optional eslint cache
 .eslintcache
 
-# Changesets
-.changeset/ 
+# Changesets (temporary files, keep config)
+.changeset/*.md
+!.changeset/README.md 
 
 .npmrc

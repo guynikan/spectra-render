@@ -1,6 +1,6 @@
 {
   "name": "@vntrx/spectra-render-core",
-  "version": "1.0.0",
+  "version": "0.9.0",
   "description": "Core configuration and shared utilities for Spectra Render",
   "keywords": ["react", "form", "factory", "spectra", "config", "typescript"],
   "author": "Your Name <your.email@example.com>",
@@ -16,7 +16,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18.0.0",

@@ -1,6 +1,6 @@
 {
   "name": "@vntrx/spectra-render-api-integration",
-  "version": "1.0.0",
+  "version": "0.9.0",
   "description": "API integration hooks and services for Spectra Render",
   "keywords": ["react", "api", "hooks", "integration", "react-query", "typescript"],
   "author": "Your Name <your.email@example.com>",
@@ -16,7 +16,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18.0.0",
