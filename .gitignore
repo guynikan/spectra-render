@@ -56,8 +56,7 @@ pids/
 # Optional eslint cache
 .eslintcache
 
-# Changesets (temporary files, keep config)
-.changeset/*.md
-!.changeset/README.md 
+# Changesets (keep all changeset files)
+# .changeset/*.md files should be committed 
 
 .npmrc
