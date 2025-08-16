@@ -20,7 +20,7 @@
         },
         "variant": {
           "type": "string",
-          "enum": ["sideMenu", "tabs", "breadcrumb"],
+          "enum": ["sideMenu", "tabs", "breadcrumb", "horizontal-menu"],
           "description": "Variante visual do menu."
         },
         "sx": {
@@ -85,10 +85,6 @@
               "type": "string",
               "description": "Ícone do item de menu."
             },
-            "active": {
-              "type": "boolean",
-              "description": "Se o item está ativo/selecionado."
-            },
             "disabled": {
               "type": "boolean",
               "description": "Se o item está desabilitado."
@@ -110,6 +106,18 @@
             }
           },
           "additionalProperties": false
+        },
+        "active": {
+          "oneOf": [
+            {
+              "type": "boolean",
+              "description": "Se o item está ativo/selecionado."
+            },
+            {
+              "type": "string",
+              "description": "Expressão condicional para determinar se o item está ativo."
+            }
+          ]
         },
         "properties": {
           "type": "object",
