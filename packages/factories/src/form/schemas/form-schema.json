@@ -1,13 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "form-schema",
+  "$id": "form-schema-standalone",
   "type": "object",
-  "description": "Schema principal do formulário declarativo. Espera um objeto com chave 'type' e um conjunto de seções dentro de 'properties'.",
+  "title": "Form Schema Completo - Para Teste em Validator",
+  "description": "Schema standalone com todas as definições MUI incluídas diretamente (sem referências ctx://)",
   "properties": {
-    "type": { "const": "object", "description": "Tipo raiz do schema. Sempre será 'object'." },
+    "type": { "const": "object" },
     "properties": {
       "type": "object",
-      "description": "Conjunto de seções do formulário. Cada chave representa uma seção identificada por um nome único.",
       "patternProperties": { "^.*$": { "$ref": "#/$defs/FormSectionContainer" } },
       "additionalProperties": false
     }
@@ -17,35 +17,21 @@
   "$defs": {
     "FormSectionContainer": {
       "type": "object",
-      "description": "Container de uma seção do formulário. Agrupa campos ou grupos visuais.",
       "properties": {
-        "type": {
-          "const": "object",
-          "description": "Sempre deve ser 'object'. Define que esta chave representa uma estrutura de objeto."
-        },
-        "x-component": {
-          "const": "FormSectionContainer",
-          "description": "Nome do componente visual que será renderizado para esta seção."
-        },
+        "type": { "const": "object" },
+        "x-component": { "const": "FormSectionContainer" },
         "x-component-props": {
-          "type": "object",
-          "description": "Props adicionais passadas para o componente visual da seção."
+          "$ref": "#/$defs/MuiGridProps"
         },
         "x-ui": {
           "type": "object",
-          "description": "Configurações de layout e estilo visual da seção.",
           "properties": {
-            "order": {
-              "type": "integer",
-              "description": "Ordem de exibição da seção dentro do formulário."
-            }
+            "order": { "type": "integer" }
           },
-          "required": ["order"],
           "additionalProperties": false
         },
         "properties": {
           "type": "object",
-          "description": "Elementos internos da seção: título e/ou grupos de campos.",
           "patternProperties": {
             "^.*$": {
               "oneOf": [
@@ -60,66 +46,32 @@
       "required": ["type", "x-component", "properties"],
       "additionalProperties": false
     },
+
     "FormSectionTitle": {
       "type": "object",
-      "description": "Título exibido no topo de uma seção. Pode conter slots visuais adicionais.",
       "properties": {
-        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
-        "x-component": {
-          "const": "FormSectionTitle",
-          "description": "Nome do componente visual do título."
-        },
+        "type": { "const": "object" },
+        "x-component": { "const": "FormSectionTitle" },
         "x-component-props": {
-          "type": "object",
-          "description": "Props adicionais para estilização e configuração do título."
+          "$ref": "#/$defs/MuiTypographyProps"
         },
-        "x-content": {
-          "type": "string",
-          "description": "Texto que será exibido como título da seção."
-        },
-        "x-slots": {
-          "type": "object",
-          "description": "Slots visuais opcionais que acompanham o título (ex: tooltip ou ícones).",
-          "patternProperties": {
-            "^(endAdornment|startAdornment)$": {
-              "type": "object",
-              "description": "Slot individual (ex: ícone, botão, tooltip).",
-              "properties": {
-                "x-component": {
-                  "enum": ["Tooltip"],
-                  "description": "Nome do componente visual do slot. Deve ser um dos componentes addon registrados no component-registry."
-                },
-                "x-component-props": {
-                  "type": "object",
-                  "description": "Props para customização do slot."
-                }
-              },
-              "required": ["x-component"],
-              "additionalProperties": false
-            }
-          },
-          "additionalProperties": false
-        }
+        "x-content": { "type": "string" },
+        "x-slots": { "type": "object" }
       },
       "required": ["type", "x-component", "x-content"],
       "additionalProperties": false
     },
+
     "FormSectionGroupContainer": {
       "type": "object",
-      "description": "Agrupador de blocos de campos. Pode conter múltiplos 'FormSectionGroup'.",
       "properties": {
-        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
-        "x-component": {
-          "const": "FormSectionGroupContainer",
-          "description": "Nome do componente que agrupa os grupos de campos."
-        },
+        "type": { "const": "object" },
+        "x-component": { "const": "FormSectionGroupContainer" },
         "x-component-props": {
-          "type": "object",
-          "description": "Props de configuração visual para o agrupador."
+          "$ref": "#/$defs/MuiGridProps"
         },
         "properties": {
           "type": "object",
-          "description": "Cada chave representa um grupo de campos.",
           "patternProperties": { "^.*$": { "$ref": "#/$defs/FormSectionGroup" } },
           "additionalProperties": false
         }
@@ -127,88 +79,740 @@
       "required": ["type", "x-component", "properties"],
       "additionalProperties": false
     },
+
     "FormSectionGroup": {
       "type": "object",
-      "description": "Grupo visual de campos dentro de uma seção.",
       "properties": {
-        "type": { "const": "object", "description": "Sempre deve ser 'object'." },
-        "x-component": {
-          "const": "FormSectionGroup",
-          "description": "Componente visual que organiza os campos em linhas."
-        },
+        "type": { "const": "object" },
+        "x-component": { "const": "FormSectionGroup" },
         "x-component-props": {
-          "type": "object",
-          "description": "Props para configuração de layout do grupo (ex: colunas)."
+          "$ref": "#/$defs/MuiGridProps"
         },
         "properties": {
           "type": "object",
-          "description": "Conjunto de campos do grupo.",
-          "patternProperties": { "^.*$": { "$ref": "#/$defs/FormField" } },
+          "patternProperties": { 
+            "^.*$": { "$ref": "#/$defs/FormField" }
+          },
           "additionalProperties": false
         }
       },
       "required": ["type", "x-component", "properties"],
       "additionalProperties": false
     },
+
     "FormField": {
       "type": "object",
-      "description": "Campo de entrada do formulário (input, select, etc).",
+      "description": "FormField wrapper (Grid) reutilizável para qualquer tipo de input",
       "properties": {
-        "type": {
-          "type": "string",
-          "description": "Tipo de dado representado (ex: 'string', 'number', etc)."
-        },
-        "x-component": {
-          "enum": [
-            "InputText",
-            "InputSelect",
-            "InputCheckbox",
-            "DatePicker",
-            "InputCpf",
-            "InputPhone",
-            "InputAutocomplete"
-          ],
-          "description": "Componente visual usado para este campo. Deve ser um dos componentes de campo registrados no component-registry."
-        },
+        "type": { "const": "object" },
+        "x-component": { "const": "FormField" },
         "x-component-props": {
-          "type": "object",
-          "description": "Props específicas do componente, como label, placeholder, mask, options, etc."
+          "$ref": "#/$defs/MuiGridProps"
         },
         "x-ui": {
           "type": "object",
-          "description": "Configurações de layout e estilo visual do campo.",
           "properties": {
-            "grid": {
-              "type": "object",
-              "description": "Tamanho do campo por breakpoint (estilo Material UI).",
-              "properties": {
-                "md": { "type": "integer", "description": "Tamanho do campo em telas médias." },
-                "xs": { "type": "integer", "description": "Tamanho do campo em telas pequenas." }
-              },
-              "required": ["md", "xs"],
-              "additionalProperties": false
-            },
-            "order": {
-              "type": "integer",
-              "description": "Ordem de exibição do campo dentro do grupo."
+            "order": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "InputField": {
+              "oneOf": [
+                { "$ref": "#/$defs/InputText" },
+                { "$ref": "#/$defs/InputSelect" },
+                { "$ref": "#/$defs/InputCheckbox" },
+                { "$ref": "#/$defs/DatePicker" },
+                { "$ref": "#/$defs/InputCpf" },
+                { "$ref": "#/$defs/InputPhone" },
+                { "$ref": "#/$defs/InputAutocomplete" }
+              ]
             }
           },
-          "required": ["grid"],
+          "required": ["InputField"],
           "additionalProperties": false
+        }
+      },
+      "required": ["type", "x-component", "properties"],
+      "additionalProperties": false
+    },
+
+    "InputText": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "InputText" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiTextFieldProps"
         },
         "x-reactions": {
           "type": "object",
-          "description": "Mapa de reações reativas. Cada chave representa uma prop do componente (ex: visible, disabled, options) cujo valor pode ser booleano ou uma expressão dinâmica (string com '{{ }}').",
-          "additionalProperties": { "type": ["boolean", "string"] }
+          "additionalProperties": true
         },
         "x-rules": {
           "type": "object",
-          "description": "Regras de validação do campo, incluindo expressões condicionais. Afetam diretamente o estado de erro do campo.",
           "additionalProperties": true
         }
       },
-      "required": ["type", "x-component", "x-ui"],
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "InputSelect": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "InputSelect" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiSelectProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "InputCheckbox": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "boolean" },
+        "x-component": { "const": "InputCheckbox" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiCheckboxProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "DatePicker": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "DatePicker" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiDatePickerProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "InputCpf": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "InputCpf" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiTextFieldProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "InputPhone": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "InputPhone" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiTextFieldProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "InputAutocomplete": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "string" },
+        "x-component": { "const": "InputAutocomplete" },
+        "x-component-props": {
+          "$ref": "#/$defs/MuiAutocompleteProps"
+        },
+        "x-reactions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "x-rules": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["type", "x-component"],
+      "additionalProperties": false
+    },
+
+    "MuiTypographyProps": {
+      "type": "object",
+      "title": "MuiTypographyProps (FormSectionTitle)",
+      "description": "Props específicas do componente FormSectionTitle",
+      "properties": {
+        "variant": {
+          "enum": ["h1", "h2", "h3", "h4", "h5", "h6", "subtitle1", "subtitle2", "body1", "body2", "caption", "overline", "inherit"],
+          "description": "Typography variant - disponível em MUI v5.15.15"
+        },
+        "color": {
+          "enum": ["inherit", "primary", "secondary", "textPrimary", "textSecondary", "error", "info", "success", "warning"],
+          "description": "Text color baseado na palette MUI v5.15.15"
+        },
+        "component": {
+          "type": "string",
+          "description": "HTML component override (div, span, h1, p, etc)"
+        },
+        "gutterBottom": {
+          "type": "boolean",
+          "description": "Adiciona margin-bottom"
+        },
+        "noWrap": {
+          "type": "boolean", 
+          "description": "Previne text wrapping"
+        },
+        "align": {
+          "enum": ["inherit", "left", "center", "right", "justify"],
+          "description": "Text alignment"
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiGridProps": {
+      "type": "object",
+      "title": "MuiGridProps (FormSectionContainer, FormSectionGroupContainer, FormSectionGroup, FormField)",
+      "description": "Props específicas dos componentes Grid - containers, grupos e FormField wrapper",
+      "properties": {
+        "container": {
+          "type": "boolean",
+          "description": "Define como grid container (flex container)"
+        },
+        "item": {
+          "type": "boolean", 
+          "description": "Define como grid item (flex item)"
+        },
+        "spacing": {
+          "type": ["number", "string"],
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Spacing between grid items usando theme.spacing (0-10)"
+        },
+        "rowSpacing": {
+          "type": ["number", "string"],
+          "description": "Row spacing (independente de columnSpacing)"
+        },
+        "columnSpacing": {
+          "type": ["number", "string"],
+          "description": "Column spacing (independente de rowSpacing)"
+        },
+        "direction": {
+          "enum": ["row", "row-reverse", "column", "column-reverse"],
+          "description": "Flex direction"
+        },
+        "justifyContent": {
+          "enum": ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"],
+          "description": "Justify content"
+        },
+        "alignItems": {
+          "enum": ["stretch", "flex-start", "center", "flex-end", "baseline"],
+          "description": "Align items"
+        },
+        "wrap": {
+          "enum": ["nowrap", "wrap", "wrap-reverse"],
+          "description": "Flex wrap"
+        },
+        "columns": {
+          "type": "number",
+          "description": "Número de colunas no grid (padrão: 12)"
+        },
+        "xs": {
+          "type": ["number", "string", "boolean"],
+          "description": "Grid breakpoint xs"
+        },
+        "sm": {
+          "type": ["number", "string", "boolean"],
+          "description": "Grid breakpoint sm"
+        },
+        "md": {
+          "type": ["number", "string", "boolean"],
+          "description": "Grid breakpoint md"
+        },
+        "lg": {
+          "type": ["number", "string", "boolean"],
+          "description": "Grid breakpoint lg"
+        },
+        "xl": {
+          "type": ["number", "string", "boolean"],
+          "description": "Grid breakpoint xl"
+        },
+        "mt": { "type": ["number", "string"], "description": "Margin top" },
+        "mr": { "type": ["number", "string"], "description": "Margin right" },
+        "mb": { "type": ["number", "string"], "description": "Margin bottom" },
+        "ml": { "type": ["number", "string"], "description": "Margin left" },
+        "mx": { "type": ["number", "string"], "description": "Margin x-axis" },
+        "my": { "type": ["number", "string"], "description": "Margin y-axis" },
+        "pt": { "type": ["number", "string"], "description": "Padding top" },
+        "pr": { "type": ["number", "string"], "description": "Padding right" },
+        "pb": { "type": ["number", "string"], "description": "Padding bottom" },
+        "pl": { "type": ["number", "string"], "description": "Padding left" },
+        "px": { "type": ["number", "string"], "description": "Padding x-axis" },
+        "py": { "type": ["number", "string"], "description": "Padding y-axis" },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiTextFieldProps": {
+      "type": "object",
+      "title": "MuiTextFieldProps (InputText, InputCpf, InputPhone - AppInputTextField)",
+      "description": "Props específicas do TextFieldElement - baseado em AppInputTextField",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Field label text"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text"
+        },
+        "helperText": {
+          "type": "string",
+          "description": "Helper text below field"
+        },
+        "fullWidth": {
+          "type": "boolean",
+          "description": "Full width field (ocupa largura total do container)"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Disabled state"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required field indicator"
+        },
+        "error": {
+          "type": "boolean",
+          "description": "Error state styling"
+        },
+        "size": {
+          "enum": ["small", "medium"],
+          "description": "TextField size (small tem altura reduzida)"
+        },
+        "margin": {
+          "enum": ["none", "dense", "normal"],
+          "description": "TextField margin spacing"
+        },
+        "variant": {
+          "enum": ["standard", "filled", "outlined"],
+          "description": "TextField variant (padrão: outlined) - DIFERENTE do Typography variant!"
+        },
+        "multiline": {
+          "type": "boolean",
+          "description": "Multiline input (textarea mode)"
+        },
+        "rows": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Number of rows for multiline"
+        },
+        "maxRows": {
+          "type": "number",
+          "description": "Maximum rows for multiline auto-resize"
+        },
+        "autoFocus": {
+          "type": "boolean",
+          "description": "Auto focus on component mount"
+        },
+        "color": {
+          "enum": ["primary", "secondary"],
+          "description": "Color theme para focus highlight"
+        },
+        "type": {
+          "enum": ["text", "email", "password", "number", "tel", "url"],
+          "description": "HTML input type"
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask pattern (específico do AppInputTextField)"
+        },
+        "mode": {
+          "enum": ["in-context", "standalone"],
+          "description": "Rendering mode (específico do AppInputTextField)"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "Read-only state (específico do AppInputTextField)"
+        },
+        "numbersOnly": {
+          "type": "boolean",
+          "description": "Numbers only input (específico do AppInputTextField)"
+        },
+        "validations": {
+          "type": "object",
+          "description": "Custom validations (específico do AppInputTextField)",
+          "additionalProperties": true
+        },
+        "options": {
+          "type": ["string", "array"],
+          "description": "Options (pode aparecer na instance)"
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiSelectProps": {
+      "type": "object",
+      "title": "MuiSelectProps (InputSelect - AppInputSelectField)",
+      "description": "Props específicas do SelectElement (TextField com select) - baseado em AppInputSelectField",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Field label text"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text"
+        },
+        "helperText": {
+          "type": "string",
+          "description": "Helper text below field"
+        },
+        "fullWidth": {
+          "type": "boolean",
+          "description": "Full width field (ocupa largura total do container)"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Disabled state"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required field indicator"
+        },
+        "error": {
+          "type": "boolean",
+          "description": "Error state styling"
+        },
+        "size": {
+          "enum": ["small", "medium"],
+          "description": "TextField size (small tem altura reduzida)"
+        },
+        "margin": {
+          "enum": ["none", "dense", "normal"],
+          "description": "TextField margin spacing"
+        },
+        "variant": {
+          "enum": ["standard", "filled", "outlined"],
+          "description": "TextField variant (padrão: outlined) - DIFERENTE do Typography variant!"
+        },
+        "autoFocus": {
+          "type": "boolean",
+          "description": "Auto focus on component mount"
+        },
+        "color": {
+          "enum": ["primary", "secondary"],
+          "description": "Color theme para focus highlight"
+        },
+        "type": {
+          "enum": ["text", "email", "password", "number", "tel", "url"],
+          "description": "HTML input type"
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask pattern"
+        },
+        "mode": {
+          "enum": ["in-context", "standalone"],
+          "description": "Rendering mode"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "Read-only state (específico do AppInputSelectField)"
+        },
+        "numbersOnly": {
+          "type": "boolean",
+          "description": "Numbers only input"
+        },
+        "validations": {
+          "type": "object",
+          "description": "Custom validations",
+          "additionalProperties": true
+        },
+        "multiple": {
+          "type": "boolean",
+          "description": "Allow multiple selection"
+        },
+        "options": {
+          "type": ["string", "array"],
+          "description": "Select options (string reference ou array)"
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiCheckboxProps": {
+      "type": "object",
+      "title": "MuiCheckboxProps (InputCheckbox - AppInputCheckBoxField)",
+      "description": "Props específicas do CheckboxElement - baseado em AppInputCheckBoxField",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Checkbox label text"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text (pode aparecer na instance)"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Disabled state"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "Read-only state (específico do AppInputCheckBoxField)"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required field indicator"
+        },
+        "color": {
+          "enum": ["default", "primary", "secondary", "error", "info", "success", "warning"],
+          "description": "Checkbox color"
+        },
+        "size": {
+          "enum": ["small", "medium"],
+          "description": "Checkbox size"
+        },
+        "indeterminate": {
+          "type": "boolean",
+          "description": "Indeterminate state"
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Checked state"
+        },
+        "defaultChecked": {
+          "type": "boolean",
+          "description": "Default checked state"
+        },
+        "validationMessages": {
+          "type": "object",
+          "description": "Custom validation messages (específico do AppInputCheckBoxField)",
+          "additionalProperties": true
+        },
+        "labelTooltip": {
+          "type": "string",
+          "description": "Label tooltip (específico do AppInputCheckBoxField)"
+        },
+        "options": {
+          "type": ["string", "array"],
+          "description": "Options (pode aparecer na instance mesmo em checkbox)"
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiDatePickerProps": {
+      "type": "object", 
+      "title": "MuiDatePickerProps (DatePicker - AppInputDatePicker)",
+      "description": "Props específicas do DatePickerElement - baseado em AppInputDatePicker",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "DatePicker label text"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text"
+        },
+        "helperText": {
+          "type": "string",
+          "description": "Helper text below field"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Disabled state"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required field indicator"
+        },
+        "format": {
+          "type": "string",
+          "description": "Date format (DD/MM/YYYY, etc)"
+        },
+        "disableFuture": {
+          "type": "boolean",
+          "description": "Disable future dates"
+        },
+        "disablePast": {
+          "type": "boolean",
+          "description": "Disable past dates"
+        },
+        "minDate": {
+          "type": "string",
+          "description": "Minimum allowed date"
+        },
+        "maxDate": {
+          "type": "string",
+          "description": "Maximum allowed date"
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "enum": ["year", "month", "day"]
+          },
+          "description": "Available views"
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask pattern (específico do AppInputDatePicker)"
+        },
+        "height": {
+          "type": ["string", "number"],
+          "description": "Field height (específico do AppInputDatePicker)"
+        },
+        "options": {
+          "type": ["string", "array"],
+          "description": "Options (pode aparecer na instance)"
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "MuiAutocompleteProps": {
+      "type": "object",
+      "title": "MuiAutocompleteProps (InputAutocomplete - AppInputAutoCompleteField)",
+      "description": "Props específicas do AutocompleteElement - baseado em AppInputAutoCompleteField",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Autocomplete label text"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text"
+        },
+        "helperText": {
+          "type": "string",
+          "description": "Helper text below field"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Disabled state"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "Read-only state (específico do AppInputAutoCompleteField)"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Required field indicator"
+        },
+        "options": {
+          "type": ["string", "array"],
+          "description": "Autocomplete options (string reference ou array)"
+        },
+        "multiple": {
+          "type": "boolean",
+          "description": "Allow multiple selection"
+        },
+        "freeSolo": {
+          "type": "boolean",
+          "description": "Allow user to input arbitrary values"
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Loading state"
+        },
+        "loadingText": {
+          "type": "string",
+          "description": "Loading state text"
+        },
+        "noOptionsText": {
+          "type": "string",
+          "description": "Text when no options available"
+        },
+        "autocompleteProps": {
+          "type": "object",
+          "description": "Props específicas do Autocomplete (específico do AppInputAutoCompleteField)"
+        },
+        "validations": {
+          "type": "object",
+          "description": "Custom validations",
+          "additionalProperties": true
+        },
+        "sx": {
+          "type": "object",
+          "description": "Material UI sx prop para styling customizado"
+        }
+      },
       "additionalProperties": false
     }
   }
-} 
+}

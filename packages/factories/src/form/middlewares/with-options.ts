@@ -16,10 +16,31 @@ export const withOptions: MiddlewareFn = (props, schema) => {
   if (!rawOptionKey || typeof rawOptionKey !== 'string') return props;
 
   const resolve = optionsMap[rawOptionKey];
-  const resolvedOptions = typeof resolve === 'function' ? resolve() : resolve;
+  
+  if (!resolve) {
+    console.warn(`⚠️  withOptions: "${rawOptionKey}" not configured in optionsMap. Available keys:`, Object.keys(optionsMap));
+    console.warn(`📋 Add to optionsMap: { ${rawOptionKey}: yourOptionsArrayOrFunction }`);
+    
+    return {
+      ...props,
+      options: [],
+    };
+  }
 
-  return {
-    ...props,
-    options: resolvedOptions,
-  };
+  try {
+    const resolvedOptions = typeof resolve === 'function' ? resolve() : resolve;
+    const safeOptions = Array.isArray(resolvedOptions) ? resolvedOptions : [];
+
+    return {
+      ...props,
+      options: safeOptions,
+    };
+  } catch (error) {
+    console.error(`❌ withOptions: Error resolving "${rawOptionKey}":`, error);
+    
+    return {
+      ...props,
+      options: [],
+    };
+  }
 }; 

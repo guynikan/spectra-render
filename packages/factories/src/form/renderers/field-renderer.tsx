@@ -12,7 +12,6 @@ import { useSpectra } from '../../provider/hooks';
 import { useDebug } from '../../debug/debug-context';
 import { withPhoneValidation } from '../middlewares/with-phone-validation';
 import { useFormContext } from 'react-hook-form';
-import { FormField } from '../components/form/form-field';
 
 interface FieldRendererProps {
   componentKey: string;
@@ -27,7 +26,7 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
   ComponentToRender,
   mergedProps,
 }) => {
-  const { components, externalContext = {} } = useSpectra();
+  const { externalContext = {} } = useSpectra();
   const formContext = useFormContext();
   const formValues = formContext.watch();
   const [dynamicProps, setDynamicProps] = useState({});
@@ -63,12 +62,5 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({
     },
   });
 
-  // Use FormField from component registry if available, fallback to default
-  const FormFieldComponent = (components?.FormField as any)?.render || FormField;
-
-  return (
-    <FormFieldComponent key={componentKey} {...(schema['x-ui'] || {})}>
-      <ComponentToRender {...processedFieldProps} {...dynamicProps} />
-    </FormFieldComponent>
-  );
+  return <ComponentToRender {...processedFieldProps} {...dynamicProps} />;
 };

@@ -6,6 +6,7 @@ import { ComponentType } from './renderer-registry';
 
 export type ComponentConfig = {
   render: (props: any) => JSX.Element;
+  component: React.ComponentType<any>;
   type?: ComponentType;
   displayName?: string;
   defaultProps?: Record<string, any>;
@@ -18,6 +19,7 @@ export function createComponentConfig(
   const { component, ...rest } = config;
   return {
     render: (props: any) => React.createElement(component, props),
+    component: component,
     ...rest,
     renderer: config.renderer,
     defaultProps:
@@ -35,11 +37,13 @@ export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
 };
 
 export const defaultComponentRegistry: Record<string, ComponentConfig> = {
-  FormField: createComponentConfig({
+  FormField: {
+    render: (props: any) => React.createElement(FormField, props),
     component: FormField,
-    type: 'field-wrapper',
+    type: 'container',
     displayName: 'FormField',
-  }),
+    defaultProps: {},
+  },
 };
 
 const registryOverrides = new Map<string, Partial<ComponentConfig>>();

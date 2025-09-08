@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { getComponentRegistry } from '../../shared/registry/component-registry';
+import { useSpectra } from '@/provider/hooks';
 
 export interface SlotsSchema {
   [slotName: string]: {
@@ -9,10 +10,12 @@ export interface SlotsSchema {
 }
 
 export function renderSlots(slots: SlotsSchema = {}): Record<string, ReactNode> {
+  const { components } = useSpectra();
   const result: Record<string, ReactNode> = {};
 
   Object.entries(slots).forEach(([slotName, slotSchema]) => {
-    const registry = getComponentRegistry();
+    // Pass components only if available, otherwise use default registry
+    const registry = getComponentRegistry(undefined, components);
     const slotComponentConfig = registry[slotSchema['x-component']];
     const Component = slotComponentConfig?.render;
 

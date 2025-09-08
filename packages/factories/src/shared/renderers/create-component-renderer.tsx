@@ -60,7 +60,6 @@ export function createComponentRenderer(
       externalContext,
       debug,
     });
-
     // Use centralized renderer registry with hierarchical resolution
     const Renderer = config.renderer || (config.type 
       ? getRendererForType(config.type as ComponentType, undefined, localRenderers, debug?.enabled)
