@@ -2,11 +2,12 @@ import React from 'react';
 
 // Import renderers for defaultTypeRenderers
 import { FieldRenderer } from '../../form/renderers/field-renderer';
-import { ContainerRenderer } from '../../form/renderers/container-renderer'; 
+import { FormContainerRenderer } from '../../form/renderers/form-container-renderer'; 
 import { ContentRenderer } from '../../form/renderers/content-renderer';
 import { ItemRenderer } from '../../menu/renderers/item-renderer';
+import { MenuContainerRenderer } from '../../menu/renderers/menu-container-renderer';
 
-export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'content' | 'addon' | 'menu-item';
+export type ComponentType = 'field' | 'field-wrapper' | 'container' | 'form-container' | 'content' | 'addon' | 'menu-item' | 'menu-container';
 
 interface BaseRendererProps {
   children?: React.ReactNode;
@@ -21,10 +22,12 @@ interface AddonRendererProps {
 export const defaultTypeRenderers: Record<ComponentType, React.ComponentType<any>> = {
   field: FieldRenderer,
   'field-wrapper': ({ children }: BaseRendererProps) => React.createElement(React.Fragment, null, children),
-  container: ContainerRenderer,
+  'container': FormContainerRenderer,
+  'form-container': FormContainerRenderer,
   content: ContentRenderer,
   addon: ({ ComponentToRender, ...props }: AddonRendererProps) => React.createElement(ComponentToRender, props),
   'menu-item': ItemRenderer,
+  'menu-container': MenuContainerRenderer,
 };
 
 const rendererRegistryOverrides = new Map<ComponentType, React.ComponentType<any>>();

@@ -13,20 +13,14 @@ interface MenuFactoryProps {
   externalContext?: Record<string, any>;
 }
 
-function getOrderedProperties(properties: MenuSchema["properties"]) {
-  return Object.entries(properties).sort(([, a], [, b]) => {
-    const orderA = a?.["x-ui"]?.order ?? 0;
-    const orderB = b?.["x-ui"]?.order ?? 0;
-    return orderA - orderB;
-  });
-}
-
 export function MenuFactory({
   schema,
   components = {},
   renderers = {},
   externalContext = {},
 }: MenuFactoryProps) {
+  const rootComponentKey = (schema as any)['x-component'];
+  
   return (
     <SpectraProvider
       components={components}
@@ -34,9 +28,11 @@ export function MenuFactory({
       schema={schema}
       externalContext={externalContext}
     >
-      {getOrderedProperties(schema.properties).map(([key, section]) => (
-        <MenuComponentRenderer key={key} componentKey={key} schema={section} />
-      ))}
+      <MenuComponentRenderer 
+        key={rootComponentKey} 
+        componentKey={rootComponentKey} 
+        schema={schema} 
+      />
     </SpectraProvider>
   );
 }

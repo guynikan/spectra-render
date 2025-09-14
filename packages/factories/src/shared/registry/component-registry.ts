@@ -30,10 +30,12 @@ export function createComponentConfig(
 export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
   field: { fullWidth: true },
   'field-wrapper': {},
-  container: {},
+  'container': {},
+  'form-container': {},
   content: {},
   addon: {},
   'menu-item': {},
+  'menu-container': {},
 };
 
 export const defaultComponentRegistry: Record<string, ComponentConfig> = {

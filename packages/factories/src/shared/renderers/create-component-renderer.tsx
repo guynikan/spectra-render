@@ -51,8 +51,8 @@ export function createComponentRenderer(
 
     const baseProps = {
       ...config.defaultProps,
-      ...componentProps,
       ...parentProps,
+      ...(Object.keys(componentProps).length > 0 ? { 'x-component-props': componentProps } : {}),
     };
 
     const mergedProps = applyMiddlewares(baseProps, schema, middlewares, {
@@ -60,6 +60,7 @@ export function createComponentRenderer(
       externalContext,
       debug,
     });
+    
     // Use centralized renderer registry with hierarchical resolution
     const Renderer = config.renderer || (config.type 
       ? getRendererForType(config.type as ComponentType, undefined, localRenderers, debug?.enabled)
@@ -70,7 +71,6 @@ export function createComponentRenderer(
       console.error(`No renderer found for component ${componentName}`);
       return <UnknownComponent componentName={componentName} />;
     }
-
     return (
       <Renderer
         componentKey={componentKey}

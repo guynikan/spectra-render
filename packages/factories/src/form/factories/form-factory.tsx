@@ -21,14 +21,6 @@ export interface FormFactoryProps {
   initialValues?: Record<string, any>;
 }
 
-function getOrderedProperties(properties: FormSchema['properties']) {
-  return Object.entries(properties).sort(([, a], [, b]) => {
-    const orderA = a?.['x-ui']?.order ?? 0;
-    const orderB = b?.['x-ui']?.order ?? 0;
-    return orderA - orderB;
-  });
-}
-
 export function FormFactory({ 
   schema, 
   components = {}, 
@@ -48,6 +40,9 @@ export function FormFactory({
     }
   }, [formContext, initialValues, schema]);
 
+  // Use the component name as key for proper resolution
+  const rootComponentKey = (schema as any)['x-component'] || 'form-container';
+  
   const content = (
     <SpectraProvider 
       components={components}
@@ -55,9 +50,11 @@ export function FormFactory({
       schema={schema}
       externalContext={externalContext}
     >
-      {getOrderedProperties(schema.properties).map(([key, section]) => (
-        <FormComponentRenderer key={key} componentKey={key} schema={section} />
-      ))}
+      <FormComponentRenderer 
+        key={rootComponentKey} 
+        componentKey={rootComponentKey} 
+        schema={schema} 
+      />
       <DebugPanel />
       <DebugButton />
     </SpectraProvider>
