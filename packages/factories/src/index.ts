@@ -31,7 +31,7 @@ export type {
 } from './form/types/context.types';
 
 // Form renderers
-export { FormComponentRenderer } from './form/renderers/form-component-renderer';
+export { FormSetup } from './form/renderers/form-setup';
 
 // Form middlewares (commonly used)
 export {
@@ -54,7 +54,7 @@ export { useReactions } from './form/reactions/use-reactions';
 export { MenuFactory } from './menu/factories/menu-factory';
 export type { MenuSchema } from './menu/schemas/menu-schema.types';
 export { ItemRenderer } from './menu/renderers/item-renderer';
-export { MenuComponentRenderer } from './menu/renderers/menu-component-renderer';
+export { MenuSetup } from './menu/renderers/menu-setup';
 
 // =============================================================================
 // DEBUG SYSTEM
@@ -69,12 +69,13 @@ export {
 // =============================================================================
 // SHARED UTILITIES
 // =============================================================================
-export { createComponentRenderer } from './shared/renderers/create-component-renderer';
+export { RendererOrchestrator } from './shared/renderers/renderer-orchestrator';
+export type { FactorySetupResult, RendererProps } from './shared/renderers/renderer-orchestrator';
 export { 
   getComponentRegistry,
-  createComponentConfig
+  createRenderSpec
 } from './shared/registry/component-registry';
-export type { ComponentConfig } from './shared/registry/component-registry';
+export type { RenderSpec } from './shared/registry/component-registry';
 
 // Renderer registry functions
 export {

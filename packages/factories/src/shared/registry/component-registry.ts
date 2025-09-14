@@ -4,7 +4,7 @@ import React from 'react';
 import { FormField } from '../../form/components/form/form-field';
 import { ComponentType } from './renderer-registry';
 
-export type ComponentConfig = {
+export type RenderSpec = {
   render: (props: any) => JSX.Element;
   component: React.ComponentType<any>;
   type?: ComponentType;
@@ -13,9 +13,9 @@ export type ComponentConfig = {
   renderer?: React.ComponentType<any>;
 };
 
-export function createComponentConfig(
+export function createRenderSpec(
   config: { component: React.ComponentType<any>; type?: ComponentType; displayName?: string; defaultProps?: Record<string, any>; renderer?: React.ComponentType<any> },
-): ComponentConfig {
+): RenderSpec {
   const { component, ...rest } = config;
   return {
     render: (props: any) => React.createElement(component, props),
@@ -38,7 +38,7 @@ export const defaultTypeProps: Record<ComponentType, Record<string, any>> = {
   'menu-container': {},
 };
 
-export const defaultComponentRegistry: Record<string, ComponentConfig> = {
+export const defaultComponentRegistry: Record<string, RenderSpec> = {
   FormField: {
     render: (props: any) => React.createElement(FormField, props),
     component: FormField,
@@ -48,9 +48,9 @@ export const defaultComponentRegistry: Record<string, ComponentConfig> = {
   },
 };
 
-const registryOverrides = new Map<string, Partial<ComponentConfig>>();
+const registryOverrides = new Map<string, Partial<RenderSpec>>();
 
-export const registerComponent = (name: string, config: Partial<ComponentConfig>) => {
+export const registerComponent = (name: string, config: Partial<RenderSpec>) => {
   registryOverrides.set(name, {
     ...registryOverrides.get(name),
     ...config,
@@ -64,11 +64,11 @@ export const registerComponent = (name: string, config: Partial<ComponentConfig>
  * Components come from SpectraProvider context, not factory-specific configs
  */
 export const getComponentRegistry = (
-  globalComponents?: Record<string, ComponentConfig>,
-  localComponents?: Record<string, ComponentConfig>
-): Record<string, ComponentConfig> => {
+  globalComponents?: Record<string, RenderSpec>,
+  localComponents?: Record<string, RenderSpec>
+): Record<string, RenderSpec> => {
   // Start with built-in components
-  const merged: Record<string, ComponentConfig> = { ...defaultComponentRegistry };
+  const merged: Record<string, RenderSpec> = { ...defaultComponentRegistry };
   
   // Apply global components (from SpectraProvider)
   if (globalComponents) {
@@ -105,12 +105,12 @@ export const getComponentRegistry = (
  * Get effective component configuration
  * Includes fallback logic
  */
-export const getComponentConfig = (
+export const getRenderSpec = (
   componentName: string,
-  globalComponents?: Record<string, ComponentConfig>,
-  localComponents?: Record<string, ComponentConfig>,
+  globalComponents?: Record<string, RenderSpec>,
+  localComponents?: Record<string, RenderSpec>,
   debugEnabled?: boolean
-): ComponentConfig | null => {
+): RenderSpec | null => {
   // Local components have maximum priority
   if (localComponents?.[componentName]) {
     if (debugEnabled) {

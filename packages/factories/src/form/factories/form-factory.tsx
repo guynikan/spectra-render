@@ -4,9 +4,9 @@ import { FormProvider } from 'react-hook-form';
 import { DebugProvider } from '../../debug/debug-context';
 import { DebugPanel } from '../../debug/debug-panel';
 import { DebugButton } from '../../debug/debug-button';
-import { FormComponentRenderer } from '../renderers/form-component-renderer';
+import { FormSetup } from '../renderers/form-setup';
 import { SpectraProvider } from '../../provider/spectra-provider';
-import type { ComponentConfig } from '../../shared/registry/component-registry';
+import type { RenderSpec } from '../../shared/registry/component-registry';
 import type { FormSchema } from '../schemas/form-schema.types';
 import { buildInitialValuesFromSchema } from '../../shared/utils/build-initial-values';
 import { useEffect } from 'react';
@@ -14,7 +14,7 @@ import type { ComponentType } from '../../shared/registry/renderer-registry';
 
 export interface FormFactoryProps {
   schema: FormSchema;
-  components?: Record<string, ComponentConfig>;
+  components?: Record<string, RenderSpec>;
   renderers?: Partial<Record<ComponentType, React.ComponentType<any>>>;
   externalContext?: Record<string, any>;
   formContext: any;
@@ -50,7 +50,7 @@ export function FormFactory({
       schema={schema}
       externalContext={externalContext}
     >
-      <FormComponentRenderer 
+      <FormSetup 
         key={rootComponentKey} 
         componentKey={rootComponentKey} 
         schema={schema} 

@@ -54,9 +54,9 @@ graph TB
         end
         
         subgraph "Rendering Pipeline"
-            FCR[FormComponentRenderer]
-            MCR[MenuComponentRenderer]
-            CCR[createComponentRenderer]
+            FS[FormSetup]
+            MS[MenuSetup]
+            RO[RendererOrchestrator]
         end
         
         subgraph "Middleware Pipeline"
@@ -85,14 +85,14 @@ graph TB
     SP --> SC
     SC --> SH
     
-    FF --> FCR
-    MF --> MCR
+    FF --> FS
+    MF --> MS
     
-    FCR --> CCR
-    MCR --> CCR
+    FS --> RO
+    MS --> RO
     
-    CCR --> CR
-    CCR --> RR
+    RO --> CR
+    RO --> RR
     
     FF --> RHF
     RULES --> JEXL
@@ -125,6 +125,8 @@ graph TB
 - **MenuFactory**: Dynamic menu generation from JSON schemas
 - **SpectraProvider**: Hierarchical context with configuration merging
 - **Component Registry**: Dynamic component registration and resolution
+- **Modular Rendering**: Clean separation with FormSetup/MenuSetup and RendererOrchestrator
+- **Component Resolution**: Dedicated resolvers for components, renderers, and specs
 - **Middleware System**: Extensible prop transformation pipeline
 - **Reaction System**: Both imperative and declarative event handling
 - **Debug Tools**: Visual debugging panel with JSON tree visualization
@@ -147,13 +149,13 @@ npm install react react-dom
 ### Basic Usage
 
 ```typescript
-import { SpectraProvider, FormFactory, createComponentConfig } from '@vntrx/spectra-render-factories';
+import { SpectraProvider, FormFactory, createRenderSpec } from '@vntrx/spectra-render-factories';
 import { useForm } from 'react-hook-form';
 import { TextField } from '@mui/material';
 
-// 1. Create component configs using createComponentConfig (required)
+// 1. Create component specs using createRenderSpec (required)
 const components = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: TextField,
     type: 'field',
     displayName: 'InputText',
@@ -208,17 +210,17 @@ function MyApp() {
 **Material-UI Integration:**
 ```typescript
 import { TextField, Select, MenuItem, FormControl, InputLabel } from '@mui/material';
-import { createComponentConfig } from '@vntrx/spectra-render-factories';
+import { createRenderSpec } from '@vntrx/spectra-render-factories';
 
 const muiComponents = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: TextField,
     type: 'field',
     displayName: 'InputText',
     defaultProps: { variant: 'outlined', fullWidth: true }
   }),
   
-  InputSelect: createComponentConfig({
+  InputSelect: createRenderSpec({
     component: ({ options, value, onChange, label, ...props }) => (
       <FormControl fullWidth variant="outlined">
         <InputLabel>{label}</InputLabel>
@@ -240,16 +242,16 @@ const muiComponents = {
 **Ant Design Integration:**
 ```typescript
 import { Input, Select } from 'antd';
-import { createComponentConfig } from '@vntrx/spectra-render-factories';
+import { createRenderSpec } from '@vntrx/spectra-render-factories';
 
 const antdComponents = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: Input,
     type: 'field',
     displayName: 'InputText'
   }),
   
-  InputSelect: createComponentConfig({
+  InputSelect: createRenderSpec({
     component: Select,
     type: 'field',
     displayName: 'InputSelect'
@@ -259,10 +261,10 @@ const antdComponents = {
 
 **Custom Components:**
 ```typescript
-import { createComponentConfig } from '@vntrx/spectra-render-factories';
+import { createRenderSpec } from '@vntrx/spectra-render-factories';
 
 const customComponents = {
-  MyInput: createComponentConfig({
+  MyInput: createRenderSpec({
     component: ({ value, onChange, label, ...props }) => (
       <div className="custom-input">
         <label>{label}</label>
@@ -339,13 +341,16 @@ Respond to form changes with both imperative and declarative reactions:
   value: '$form.firstName + " " + $form.lastName'
 }
 
-// Imperative (register globally)
-import { registerReaction } from '@vntrx/spectra-render-factories';
+// Imperative reactions are handled through form context and useReactions hook
+import { useReactions } from '@vntrx/spectra-render-factories';
 
-registerReaction('updateTotal', ({ formValues }) => {
-  const total = formValues.items?.reduce((sum, item) => sum + item.price, 0);
-  return { total };
-});
+// Example: Use in a custom component that needs to react to form changes
+function CustomTotalDisplay() {
+  const { formValues } = useReactions();
+  const total = formValues.items?.reduce((sum, item) => sum + item.price, 0) || 0;
+  
+  return <div>Total: ${total}</div>;
+}
 ```
 
 ### 🐛 Debug System
@@ -446,16 +451,16 @@ This project uses:
 Create dynamic menus from JSON schemas:
 
 ```typescript
-import { MenuFactory, createComponentConfig } from '@vntrx/spectra-render-factories';
+import { MenuFactory, createRenderSpec } from '@vntrx/spectra-render-factories';
 
 const menuComponents = {
-  MenuContainer: createComponentConfig({
+  MenuContainer: createRenderSpec({
     component: ({ children }) => <nav className="menu">{children}</nav>,
     type: 'container',
     displayName: 'MenuContainer'
   }),
   
-  MenuLink: createComponentConfig({
+  MenuLink: createRenderSpec({
     component: ({ href, children }) => <a href={href}>{children}</a>,
     type: 'menu-item',
     displayName: 'MenuLink'

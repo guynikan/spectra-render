@@ -1,4 +1,4 @@
-import { ComponentConfig } from '../shared/registry/component-registry';
+import { RenderSpec } from '../shared/registry/component-registry';
 import { ComponentType } from '../shared/registry/renderer-registry';
 import React, { createContext } from 'react';
 
@@ -8,7 +8,7 @@ export interface DebugConfig {
 }
 
 export interface SpectraContextType {
-  components: Record<string, ComponentConfig>;
+  components: Record<string, RenderSpec>;
   renderers: Record<ComponentType, React.ComponentType<any>>;
   debug: DebugConfig;
   schema?: any; // Form schema for reactions and other uses

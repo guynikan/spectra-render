@@ -1,11 +1,11 @@
 import React, { useMemo, useContext } from 'react';
 import { SpectraContext, SpectraContextType, DebugConfig } from './spectra-context';
-import { ComponentConfig } from '../shared/registry/component-registry';
+import { RenderSpec } from '../shared/registry/component-registry';
 import { ComponentType, getRendererRegistry } from '../shared/registry/renderer-registry';
 
 export interface SpectraProviderProps {
   children: React.ReactNode;
-  components?: Record<string, ComponentConfig>;
+  components?: Record<string, RenderSpec>;
   renderers?: Partial<Record<ComponentType, React.ComponentType<any>>>;
   debug?: DebugConfig;
   schema?: any; // Form schema for reactions and context access

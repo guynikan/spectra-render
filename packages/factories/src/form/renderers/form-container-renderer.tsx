@@ -1,6 +1,6 @@
 'use client';
 
-import { FormComponentRenderer } from './form-component-renderer';
+import { FormSetup } from './form-setup';
 import { FormSchema } from '../schemas/form-schema.types';
 
 interface FormContainerRendererProps {
@@ -30,7 +30,6 @@ export const FormContainerRenderer: React.FC<FormContainerRendererProps> = ({
     return null;
   }
 
-  // Filter props to avoid container-specific props leaking to children
   const childParentProps = {
     context: mergedProps.context,
     // Don't pass container-specific props like x-component-props, x-ui, etc.
@@ -39,7 +38,7 @@ export const FormContainerRenderer: React.FC<FormContainerRendererProps> = ({
   return (
     <ComponentToRender key={componentKey} {...mergedProps}>
       {getOrderedProperties(properties).map(([childKey, childSchema]) => (
-        <FormComponentRenderer
+        <FormSetup
           key={childKey}
           componentKey={childKey}
           schema={childSchema}

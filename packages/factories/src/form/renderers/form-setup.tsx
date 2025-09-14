@@ -2,7 +2,7 @@
 
 import { useFormContext } from 'react-hook-form';
 import { useSpectra } from '../../provider/hooks';
-import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
+import { RendererOrchestrator } from '../../shared/renderers/renderer-orchestrator';
 import { MiddlewareFn } from '../middlewares/types';
 import { withCpfValidation } from '../middlewares/with-cpf-validation';
 import { withRules } from '../middlewares/withRules';
@@ -10,7 +10,7 @@ import { withDateRulesToProps } from '../middlewares/with-date-rules-to-props';
 import { withOptions } from '../middlewares/with-options';
 import { useDebug } from '../../debug/debug-context';
 
-export const FormComponentRenderer = createComponentRenderer(() => {
+export const FormSetup = RendererOrchestrator(() => {
   const { watch } = useFormContext();
   const debug = useDebug();
   

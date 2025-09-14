@@ -1,14 +1,14 @@
 "use client";
 
 import { MenuSchema } from "../schemas/menu-schema.types";
-import { MenuComponentRenderer } from "../renderers/menu-component-renderer";
-import { ComponentConfig } from "../../shared/registry/component-registry";
+import { MenuSetup } from "../renderers/menu-setup";
+import { RenderSpec } from "../../shared/registry/component-registry";
 import { SpectraProvider } from "@/provider/spectra-provider";
 import type { ComponentType } from "../../shared/registry/renderer-registry";
 
 interface MenuFactoryProps {
   schema: MenuSchema;
-  components?: Record<string, ComponentConfig>;
+  components?: Record<string, RenderSpec>;
   renderers?: Partial<Record<ComponentType, React.ComponentType<any>>>;
   externalContext?: Record<string, any>;
 }
@@ -28,7 +28,7 @@ export function MenuFactory({
       schema={schema}
       externalContext={externalContext}
     >
-      <MenuComponentRenderer 
+      <MenuSetup 
         key={rootComponentKey} 
         componentKey={rootComponentKey} 
         schema={schema} 

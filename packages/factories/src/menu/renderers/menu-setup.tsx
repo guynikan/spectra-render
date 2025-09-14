@@ -1,11 +1,11 @@
 'use client';
 
 import { useSpectra } from '../../provider/hooks';
-import { createComponentRenderer } from '../../shared/renderers/create-component-renderer';
+import { RendererOrchestrator } from '../../shared/renderers/renderer-orchestrator';
 import { MiddlewareFn } from '../../form/middlewares/types';
 import { withExternalVariables } from '../middlewares/with-external-variables';
 
-export const MenuComponentRenderer = createComponentRenderer(() => {
+export const MenuSetup = RendererOrchestrator(() => {
   const { components } = useSpectra();
 
   const menuMiddlewares: MiddlewareFn[] = [

@@ -1,7 +1,7 @@
 'use client';
 
 import { MenuSchema } from '../schemas';
-import { MenuComponentRenderer } from './menu-component-renderer';
+import { MenuSetup } from './menu-setup';
 
 interface MenuContainerRendererProps {
   componentKey: string;
@@ -38,7 +38,7 @@ export const MenuContainerRenderer: React.FC<MenuContainerRendererProps> = ({
   return (
     <ComponentToRender key={componentKey} {...mergedProps}>
       {getOrderedProperties(properties).map(([childKey, childSchema]) => (
-        <MenuComponentRenderer
+        <MenuSetup
           key={childKey}
           componentKey={childKey}
           schema={childSchema}
