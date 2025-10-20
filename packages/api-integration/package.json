@@ -1,6 +1,7 @@
 {
   "name": "@vntrx/spectra-render-api-integration",
   "version": "0.9.0",
+  "private": true,
   "description": "API integration hooks and services for Spectra Render",
   "keywords": ["react", "api", "hooks", "integration", "react-query", "typescript"],
   "author": "Your Name <your.email@example.com>",

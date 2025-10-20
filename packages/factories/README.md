@@ -1,4 +1,4 @@
-# @vntrx/spectra-render-factories
+# @vntrx/spectra-render
 
 🚀 **A powerful, extensible rendering system for React applications**
 
@@ -9,9 +9,9 @@
 
 ---
 
-## 🌟 What is Spectra Render Factories?
+## 🌟 What is Spectra Render?
 
-Spectra Render Factories is a comprehensive system that enables developers to create **server-driven UIs** with unparalleled flexibility and type safety. Built from the ground up with React and TypeScript, it provides a complete solution for rendering forms and menus from JSON schemas following [Martin Fowler's server-driven UI pattern](https://joakimkemeny.com/writing/2023-10-18-server-driven-ui-intro/).
+Spectra Render is a comprehensive system that enables developers to create **server-driven UIs** with unparalleled flexibility and type safety. Built from the ground up with React and TypeScript, it provides a complete solution for rendering forms and menus from JSON schemas following [established server-driven UI patterns](https://joakimkemeny.com/writing/2023-10-18-server-driven-ui-intro/).
 
 ### 🎯 Key Benefits
 
@@ -42,7 +42,7 @@ Spectra Render Factories is a comprehensive system that enables developers to cr
 
 ```bash
 # Install the package with react-hook-form (required dependency)
-npm install @vntrx/spectra-render-factories react-hook-form
+npm install @vntrx/spectra-render react-hook-form
 
 # Additional peer dependencies
 npm install react react-dom
@@ -51,13 +51,13 @@ npm install react react-dom
 ### Basic Usage
 
 ```typescript
-import { SpectraProvider, FormFactory, createComponentConfig } from '@vntrx/spectra-render-factories';
+import { SpectraProvider, FormFactory, createRenderSpec } from '@vntrx/spectra-render';
 import { useForm } from 'react-hook-form';
 import { TextField } from '@mui/material';
 
-// 1. Create component configs using createComponentConfig
+// 1. Create component specs using createRenderSpec
 const components = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: TextField,
     type: 'field',
     displayName: 'InputText',
@@ -154,7 +154,7 @@ Respond to form changes with declarative and imperative reactions:
 }
 
 // Imperative (register globally)
-import { registerReaction } from '@vntrx/spectra-render-factories';
+import { registerReaction } from '@vntrx/spectra-render';
 
 registerReaction('updateTotal', ({ formValues }) => {
   return { total: formValues.items?.reduce((sum, item) => sum + item.price, 0) };
@@ -187,16 +187,16 @@ Enable debugging to inspect your forms:
 
 ### Menu Factory
 ```typescript
-import { MenuFactory, createComponentConfig } from '@vntrx/spectra-render-factories';
+import { MenuFactory, createRenderSpec } from '@vntrx/spectra-render';
 
 const menuComponents = {
-  MenuContainer: createComponentConfig({
+  MenuContainer: createRenderSpec({
     component: ({ children }) => <nav className="menu">{children}</nav>,
     type: 'container',
     displayName: 'MenuContainer'
   }),
   
-  MenuLink: createComponentConfig({
+  MenuLink: createRenderSpec({
     component: ({ href, children }) => <a href={href}>{children}</a>,
     type: 'menu-item',
     displayName: 'MenuLink'
@@ -213,10 +213,10 @@ const menuComponents = {
 **Material-UI:**
 ```typescript
 import { TextField, Select } from '@mui/material';
-import { createComponentConfig } from '@vntrx/spectra-render-factories';
+import { createRenderSpec } from '@vntrx/spectra-render';
 
 const muiComponents = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: TextField,
     type: 'field',
     displayName: 'InputText',
@@ -228,13 +228,35 @@ const muiComponents = {
 **Ant Design:**
 ```typescript
 import { Input } from 'antd';
-import { createComponentConfig } from '@vntrx/spectra-render-factories';
+import { createRenderSpec } from '@vntrx/spectra-render';
 
 const antdComponents = {
-  InputText: createComponentConfig({
+  InputText: createRenderSpec({
     component: Input,
     type: 'field',
     displayName: 'InputText'
+  })
+};
+```
+
+**Custom Components:**
+```typescript
+import { createRenderSpec } from '@vntrx/spectra-render';
+
+const customComponents = {
+  MyInput: createRenderSpec({
+    component: ({ value, onChange, label, ...props }) => (
+      <div className="custom-input">
+        <label>{label}</label>
+        <input 
+          value={value || ''} 
+          onChange={(e) => onChange(e.target.value)} 
+          {...props} 
+        />
+      </div>
+    ),
+    type: 'field',
+    displayName: 'MyInput'
   })
 };
 ```
@@ -248,7 +270,7 @@ const antdComponents = {
 - **SpectraProvider**: Context provider for configuration
 - **FormFactory**: Dynamic form renderer
 - **MenuFactory**: Dynamic menu renderer
-- **createComponentConfig**: Function to create component configurations
+- **createRenderSpec**: Function to create component configurations
 
 ### Built-in Middlewares
 
@@ -265,6 +287,17 @@ const antdComponents = {
 
 ---
 
+## 🏗️ Architecture
+
+Spectra Render follows a hierarchical Provider-Registry-Factory pattern:
+
+1. **SpectraProvider** - Context provider that manages component registries, renderers, middleware, and debug configuration
+2. **Registry Systems** - Component, renderer, middleware, and reaction registries for dynamic resolution
+3. **Factories** - FormFactory and MenuFactory that consume schemas and render components
+4. **Rendering Pipeline** - Component renderers that apply middleware and handle reactions
+
+---
+
 ## 📄 License
 
 **Proprietary Software** - All rights reserved.
@@ -273,4 +306,4 @@ This software is proprietary and confidential. Unauthorized copying, distributio
 
 ---
 
-*Built with ❤️ by the Spectra Render team* 
+*Built with ❤️ by the Spectra Render team*
